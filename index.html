@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Japanreis 2027</title>
+<meta name="claude:search" content="Reisschema voor een familiereis door Japan van 26 maart tot 9 april 2027, met zeven reizigers. Eén tab per dag en een overzichtstab, met tijden, verplaatsingen, overnachtingen en een lijst met nog te bevestigen punten. Gemaakt voor op de telefoon, lijkt op een reisplanner of itinerary-pagina.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* Layout: sticky scrolling day tabs on top; one panel per day below; location colour keys each tab and panel. */
+:root{
+  --bg:#f3f4f7; --card:#ffffff; --ink:#1b2236; --muted:#5d667c; --line:#dfe2ea;
+  --warn:#a8281c; --warn-soft:#fbe9e5;
+  --tokyo:#3550c4; --hakone:#2a8a6a; --kyoto:#9a3f86; --osaka:#c2601a; --kawatana:#1b7f9c;
+  --font-display:"Shippori Mincho","Hiragino Mincho ProN",Georgia,serif;
+  --font-body:"Zen Kaku Gothic New","Hiragino Sans",system-ui,-apple-system,sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#10131d; --card:#181d2b; --ink:#e9ecf5; --muted:#9aa3ba; --line:#2a3145;
+    --warn:#ff8a73; --warn-soft:#3a2420;
+    --tokyo:#8fa2ff; --hakone:#58c9a1; --kyoto:#d98bc8; --osaka:#f2a066; --kawatana:#5ec3df;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#10131d; --card:#181d2b; --ink:#e9ecf5; --muted:#9aa3ba; --line:#2a3145;
+  --warn:#ff8a73; --warn-soft:#3a2420;
+  --tokyo:#8fa2ff; --hakone:#58c9a1; --kyoto:#d98bc8; --osaka:#f2a066; --kawatana:#5ec3df;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:16px;line-height:1.5;
+  padding:0 max(0px,env(safe-area-inset-right)) max(24px,env(safe-area-inset-bottom)) max(0px,env(safe-area-inset-left))}
+h1,h2,h3{font-family:var(--font-display);text-wrap:balance;margin:0}
+a{color:inherit}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.loc-tokyo{--loc:var(--tokyo)} .loc-hakone{--loc:var(--hakone)} .loc-kyoto{--loc:var(--kyoto)}
+.loc-osaka{--loc:var(--osaka)} .loc-kawatana{--loc:var(--kawatana)}
+</style>
+</head>
+<body>
+<style>
+.head{max-width:640px;margin:0 auto;padding:max(18px,env(safe-area-inset-top)) 16px 10px}
+.head .kick{font-size:13px;letter-spacing:.08em;text-transform:uppercase;font-weight:700;color:var(--muted)}
+.head h1{font-size:32px;line-height:1.1;margin-top:4px}
+.head p{margin:6px 0 0;color:var(--muted);font-size:15px}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top)}
+.tabs{max-width:640px;margin:0 auto;display:flex;gap:6px;overflow-x:auto;scroll-snap-type:x proximity;padding:8px 16px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:none;scroll-snap-align:center;min-width:58px;min-height:56px;padding:6px 8px 0;border:1px solid var(--line);border-radius:12px;background:var(--card);cursor:pointer;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.15;position:relative;overflow:hidden}
+.tab::after{content:"";position:absolute;left:0;right:0;bottom:0;height:5px;background:var(--loc,var(--line))}
+.tab small{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.tab b{font-family:var(--font-display);font-size:21px;padding-bottom:6px}
+.tab[aria-selected="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tab[aria-selected="true"] small{color:var(--bg);opacity:.8}
+.tab.ov{min-width:76px}
+.tab.ov b{font-size:15px;font-family:var(--font-body);font-weight:700;padding-bottom:6px}
+</style>
+<header class="head">
+  <div class="kick">België → Japan · 26 maart – 9 april</div>
+  <h1>Japanreis 2027</h1>
+  <p>Zeven reizigers, 13 nachten. Tik op een dag, of veeg door de tabs. Het budget staat in Tricount.</p>
+</header>
+<div class="bar"><div class="tabs" id="tabs" role="tablist" aria-label="Dagen"></div></div>
+
+<style>
+main{max-width:640px;margin:0 auto;padding:14px 16px 8px}
+.panel{display:flex;flex-direction:column;gap:12px;scroll-margin-top:90px}
+.panel[hidden]{display:none}
+.ph{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--loc,var(--ink));border-radius:14px;padding:14px 16px}
+.ph .kick{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--loc,var(--muted))}
+.ph h2{font-size:24px;line-height:1.2;margin-top:4px}
+.ph p{margin:6px 0 0;color:var(--muted);font-size:15px}
+.stay{display:flex;gap:10px;align-items:baseline;margin-top:10px;padding-top:10px;border-top:1px dashed var(--line);font-size:14px}
+.stay span{font-weight:700;color:var(--muted);flex:none;text-transform:uppercase;font-size:12px;letter-spacing:.06em}
+.depart{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:10px 14px;font-size:14px;color:var(--muted)}
+.depart b{color:var(--ink)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:6px 16px}
+.card h3{font-size:16px;font-family:var(--font-body);font-weight:700;padding:10px 0 2px;color:var(--muted);letter-spacing:.05em;text-transform:uppercase;font-size:12px}
+.tl{list-style:none;margin:0;padding:0}
+.tl li{display:grid;grid-template-columns:62px 1fr;gap:12px;padding:10px 0}
+.tl li+li{border-top:1px dashed var(--line)}
+.tl time,.tl .when{font-weight:700;font-size:15px;color:var(--loc,var(--ink));font-variant-numeric:tabular-nums}
+.tl .when.soft{color:var(--muted);font-weight:500}
+.tl strong{display:block}
+.tl .sub{display:block;color:var(--muted);font-size:14px}
+.chain{list-style:none;margin:0;padding:8px 0 10px}
+.chain li{position:relative;padding:3px 0 3px 22px}
+.chain li::before{content:"";position:absolute;left:5px;top:12px;width:9px;height:9px;border-radius:50%;background:var(--loc,var(--ink))}
+.chain li+li::after{content:"";position:absolute;left:9px;top:-8px;width:2px;height:20px;background:var(--line)}
+.chain .sub{color:var(--muted);font-size:14px}
+.facts{display:flex;flex-wrap:wrap;gap:8px;padding:2px 0 10px}
+.fact{background:var(--bg);border-radius:8px;padding:5px 10px;font-size:14px}
+.fact b{font-variant-numeric:tabular-nums}
+.goal{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:15px}
+.goal b{color:var(--loc,var(--ink))}
+.open{background:var(--warn-soft);border-left:6px solid var(--warn);border-radius:12px;padding:10px 14px}
+.open h3{font-family:var(--font-body);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--warn);font-weight:700}
+.open ul{margin:6px 0 2px;padding-left:20px}
+.open li{margin:3px 0}
+.note{color:var(--muted);font-size:14px;padding:0 2px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:10px;background:var(--loc,var(--ink));color:var(--card);text-decoration:none;font-weight:700;font-size:15px;margin-top:8px}
+.pager{display:flex;gap:10px;margin-top:6px}
+.pager button{flex:1;min-height:52px;border:1px solid var(--line);background:var(--card);border-radius:12px;cursor:pointer;font-weight:700;line-height:1.2;padding:6px 10px}
+.pager button small{display:block;font-weight:500;color:var(--muted);font-size:12px}
+.pager .next{text-align:right}
+.pager .prev{text-align:left}
+.pager button[disabled]{opacity:.35;cursor:default}
+.tbl{width:100%;border-collapse:collapse;font-size:14px}
+.tbl th{text-align:left;color:var(--muted);font-size:12px;letter-spacing:.06em;text-transform:uppercase;padding:8px 6px 4px 0}
+.tbl td{padding:8px 6px 8px 0;border-top:1px dashed var(--line);vertical-align:top}
+.tbl td:first-child{font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+.nights{list-style:none;margin:0;padding:6px 0 8px}
+.nights li{display:grid;grid-template-columns:10px 1fr;gap:10px;padding:7px 0}
+.nights li+li{border-top:1px dashed var(--line)}
+.nights i{width:10px;height:10px;border-radius:50%;background:var(--loc);margin-top:7px}
+.nights span{color:var(--muted);font-size:14px;display:block}
+.foot{max-width:640px;margin:0 auto;padding:6px 16px;color:var(--muted);font-size:13px;text-align:center}
+</style>
+
+<main id="main">
+
+<!-- OVERZICHT -->
+<section class="panel" id="ov" data-tab="Overzicht" data-kind="ov">
+  <div class="ph">
+    <div class="kick">Overzicht</div>
+    <h2>Zoveel mogelijk verschillende kanten van Japan</h2>
+    <p>Modern Japan, natuur en onsen, traditioneel Japan, het oude Japan, volkse cultuur van Osaka, lokaal leven en ambacht, en tot slot modern Tokyo. Geen uitputtingsslag: ook rustdagen.</p>
+  </div>
+  <div class="card">
+    <h3>Overnachtingen · 13 nachten</h3>
+    <ul class="nights">
+      <li class="loc-tokyo"><i></i><div><b>Tokyo, Shinagawa · 1 nacht</b><span>CLASS Shinagawa · 27 mrt</span></div></li>
+      <li class="loc-hakone"><i></i><div><b>Hakone · 2 nachten</b><span>Vakantiehuis in Hakone-Yumoto (28 mrt) · Tonosawa Ichinoyu Honkan, ryokan (29 mrt)</span></div></li>
+      <li class="loc-kyoto"><i></i><div><b>Kyoto · 2 nachten</b><span>Machiya, 3 min van Kiyomizu-Gojo Station · 30 en 31 mrt</span></div></li>
+      <li class="loc-osaka"><i></i><div><b>Osaka, Namba · 2 nachten</b><span>APA Hotel &amp; Resort Osaka Namba Ekimae Tower · 1 en 2 apr</span></div></li>
+      <li class="loc-kawatana"><i></i><div><b>Kawatana · 4 nachten</b><span>Seaside Villa N+, twee naast elkaar gelegen villa's (voorlopig gereserveerd) · 3 t/m 6 apr</span></div></li>
+      <li class="loc-tokyo"><i></i><div><b>Tokyo · 2 nachten</b><span>CLASS Shinagawa of Art House HINODE (keuze nog niet bevestigd) · 7 en 8 apr</span></div></li>
+    </ul>
+  </div>
+  <div class="card">
+    <h3>Belangrijkste verplaatsingen</h3>
+    <table class="tbl">
+      <thead><tr><th>Dag</th><th>Traject</th><th>Duur</th></tr></thead>
+      <tbody>
+        <tr><td>28/3</td><td>Shinagawa → Hakone</td><td>1,5–2 u</td></tr>
+        <tr><td>30/3</td><td>Hakone → Kyoto</td><td>3,5–4 u</td></tr>
+        <tr><td>1/4</td><td>Kyoto → Nara<br>Nara → Osaka-Namba</td><td>1–1,25 u<br>35–40 min</td></tr>
+        <tr><td>3/4</td><td>Osaka-Namba → Himeji<br>Himeji → Sasebo</td><td>nog te bevestigen<br>4 u 15 min</td></tr>
+        <tr><td>7/4</td><td>Kawatana → Nagasaki Airport<br>Nagasaki Airport → Haneda</td><td>nog te bevestigen<br>1 u 40 min</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="card">
+    <h3>Ritme van de reis</h3>
+    <div class="facts" style="padding-top:8px">
+      <span class="fact"><b>Zware dagen:</b> 30 mrt, 3 apr, 7 apr</span>
+      <span class="fact"><b>Rustig:</b> 28 mrt overdag, 2 apr, 5 apr, 6 apr</span>
+    </div>
+  </div>
+  <div class="open">
+    <h3>Nog te bevestigen</h3>
+    <ul>
+      <li>Grote koffers vooruit sturen (naar Osaka op 1 apr, of naar Haiki op 2 apr): ophaling, leverdatum, ontvangst</li>
+      <li>Himeji Castle: beslissen uiterlijk 2 apr, dan Shinkansen reserveren</li>
+      <li>Seaside Villa N+: definitieve keuze</li>
+      <li>Accommodatie Tokyo op 7 en 8 apr, en bagage achterlaten op 9 apr</li>
+      <li>Sakura Toh-sai in Hasami: datum in 2027</li>
+      <li>Sumoshow op 8 apr: nog niet geboekt</li>
+      <li>Rit Kawatana → Nagasaki Airport op 7 apr: duur</li>
+    </ul>
+  </div>
+</section>
+
+<!-- DAG 1 · 27 MRT -->
+<section class="panel loc-tokyo" id="d1" data-wd="Za" data-d="27" data-m="mrt" data-date="2027-03-27" data-loc="tokyo" data-tab="Za 27 mrt">
+  <div class="depart"><b>Vr 26 maart:</b> vertrek uit België, overnachting in het vliegtuig.</div>
+  <div class="ph">
+    <div class="kick">Dag 1 · Tokyo, Shinagawa</div>
+    <h2>Eerste kennismaking met modern Japan</h2>
+    <div class="stay"><span>Slapen</span><div>CLASS Shinagawa, Higashi-Shinagawa (1e nacht)</div></div>
+  </div>
+  <div class="card">
+    <ol class="tl">
+      <li><time>±13:00</time><div><strong>Aankomst Haneda Airport</strong></div></li>
+      <li><time>15:00</time><div><strong>Check-in CLASS Shinagawa</strong><span class="sub">Inchecken kan vanaf 15:00.</span>
+        <a class="btn" href="https://www.booking.com/Share-ku2j3Q" rel="noopener">Boeking op Booking.com</a></div></li>
+      <li><span class="when soft">Rest</span><div><strong>Rustig aankomen</strong><span class="sub">Iets eten, korte wandeling, convenience store binnenlopen en de eerste indrukken opnemen. Bewust geen echte sightseeing na de lange vlucht.</span></div></li>
+    </ol>
+  </div>
+  <div class="goal"><b>Belangrijkste doel:</b> aankomen in Japan en herstellen van de jetlag.</div>
+  <div class="open">
+    <h3>Nog te bevestigen</h3>
+    <ul>
+      <li>Optie: grote koffers vanuit CLASS Shinagawa rechtstreeks naar APA Hotel Osaka sturen, levering op 1 april</li>
+      <li>Ophaling bij het appartement of afgifte bij een Yamato-punt wordt onderzocht, plus leverdatum en ontvangst door het hotel</li>
+      <li>Dan houden we voor Hakone en Kyoto bagage voor vier nachten bij ons</li>
+    </ul>
+  </div>
+</section>
+
+<!-- DAG 2 · 28 MRT -->
+<section class="panel loc-hakone" id="d2" data-wd="Zo" data-d="28" data-m="mrt" data-date="2027-03-28" data-loc="hakone" data-tab="Zo 28 mrt">
+  <div class="ph">
+    <div class="kick">Dag 2 · Tokyo → Hakone-Yumoto</div>
+    <h2>Rustig in Tokyo, later naar Hakone</h2>
+    <p>Het vertrekuur is bewust flexibel. De familie mag liever vroeger naar Hakone.</p>
+    <div class="stay"><span>Slapen</span><div>Vakantiehuis in Hakone-Yumoto (1e nacht Hakone)</div></div>
+  </div>
+  <div class="card">
+    <h3>Verplaatsing</h3>
+    <ol class="chain">
+      <li>Taxi CLASS Shinagawa → Shinagawa Station<div class="sub">Praktisch met zeven personen en bagage</div></li>
+      <li>Shinkansen naar Odawara<div class="sub">Kodama, of een Hikari die in Odawara stopt. Geen vast uur.</div></li>
+      <li>Hakone Tozan Line naar Hakone-Yumoto</li>
+      <li>±700 m te voet naar het vakantiehuis</li>
+    </ol>
+    <div class="facts"><span class="fact">Trein <b>50–60 min</b></span><span class="fact">Hotel → huis <b>1,5–2 u</b></span></div>
+  </div>
+  <div class="goal"><b>Na aankomst:</b> geen sightseeing meer. Eten, eventueel boodschappen en rusten. Bagage mag na het uitchecken blijven staan tot vertrek.</div>
+</section>
+
+<!-- DAG 3 · 29 MRT -->
+<section class="panel loc-hakone" id="d3" data-wd="Ma" data-d="29" data-m="mrt" data-date="2027-03-29" data-loc="hakone" data-tab="Ma 29 mrt">
+  <div class="ph">
+    <div class="kick">Dag 3 · Hakone</div>
+    <h2>Natuur, Mount Fuji, onsen en ryokan</h2>
+    <p>De belangrijkste sightseeingdag in Hakone. We hoeven zeker niet alles te doen.</p>
+    <div class="stay"><span>Slapen</span><div>Tonosawa Ichinoyu Honkan, ryokan (2e nacht Hakone)</div></div>
+  </div>
+  <div class="card">
+    <h3>Mogelijke route</h3>
+    <ol class="chain">
+      <li>Hakone-Yumoto</li><li>Gora</li><li>Sounzan</li><li>Owakudani</li><li>Togendai</li><li>Lake Ashi<div class="sub">Bij helder weer hopen we Mount Fuji te zien.</div></li>
+      <li>Eventueel: Moto-Hakone en Hakone Shrine<div class="sub">Alleen als iedereen nog energie heeft.</div></li>
+    </ol>
+  </div>
+  <div class="card">
+    <ol class="tl">
+      <li><time>17:30</time><div><strong>Uiterlijk aankomst bij de ryokan</strong><span class="sub">Wordt het later, dan krijgt de ryokan voorrang op extra sightseeing.</span></div></li>
+      <li><span class="when soft">Namiddag</span><div><strong>Tonosawa Ichinoyu Honkan</strong><span class="sub">Onsen, yukata, traditionele ryokan, Japans avondeten en Japans ontbijt.</span></div></li>
+    </ol>
+  </div>
+</section>
+
+<!-- DAG 4 · 30 MRT -->
+<section class="panel loc-kyoto" id="d4" data-wd="Di" data-d="30" data-m="mrt" data-date="2027-03-30" data-loc="kyoto" data-tab="Di 30 mrt">
+  <div class="ph">
+    <div class="kick">Dag 4 · Hakone → Kyoto</div>
+    <h2>Van de natuur naar traditioneel Japan</h2>
+    <p>Zware verplaatsingsdag.</p>
+    <div class="stay"><span>Slapen</span><div>Machiya bij Kiyomizu-Gojo Station (1e nacht Kyoto)</div></div>
+  </div>
+  <div class="card">
+    <ol class="tl">
+      <li><span class="when soft">Ochtend</span><div><strong>Japans ontbijt in Ichinoyu</strong><span class="sub">Daarna vertrekken we richting Kyoto.</span></div></li>
+    </ol>
+    <h3>Verplaatsing</h3>
+    <ol class="chain">
+      <li>Tonosawa → Hakone-Yumoto → Odawara<div class="sub">±30–45 min</div></li>
+      <li>Tokaido Shinkansen Odawara → Kyoto<div class="sub">±2 u. Vooraf reserveren.</div></li>
+      <li>Kyoto Station → machiya<div class="sub">±20–30 min, de machiya ligt 3 min lopen van Kiyomizu-Gojo Station</div></li>
+    </ol>
+    <div class="facts"><span class="fact">Totaal <b>3,5–4 u</b></span></div>
+  </div>
+  <div class="card">
+    <h3>Machiya</h3>
+    <ol class="tl">
+      <li><time>12:00</time><div><strong>Bagage achterlaten kan vanaf nu</strong><span class="sub">Geen permanent personeel en geen aparte bagageruimte.</span></div></li>
+      <li><time>16:00</time><div><strong>Check-in</strong><span class="sub">Tot dan lunchen, een café bezoeken of in de buurt wandelen. Na het uitchecken is bagagebewaring niet mogelijk.</span></div></li>
+      <li><span class="when soft">Avond</span><div><strong>Eerst uitrusten</strong><span class="sub">Eten kan met bereide gerechten en snacks uit een gewone supermarkt, samen in de machiya.</span></div></li>
+    </ol>
+  </div>
+  <div class="note">Is er iemand nog fit, dan kan later: Kiyomizu-dera → Sannenzaka → Ninenzaka → Higashiyama. Misschien is er in 2027 een avondopenstelling van Kiyomizu-dera.</div>
+</section>
+
+<!-- DAG 5 · 31 MRT -->
+<section class="panel loc-kyoto" id="d5" data-wd="Wo" data-d="31" data-m="mrt" data-date="2027-03-31" data-loc="kyoto" data-tab="Wo 31 mrt">
+  <div class="ph">
+    <div class="kick">Dag 5 · Kyoto</div>
+    <h2>Traditioneel Kyoto</h2>
+    <p>Nog niet definitief ingevuld. Wat we echt doen, beslissen we samen als familie.</p>
+    <div class="stay"><span>Slapen</span><div>Machiya bij Kiyomizu-Gojo Station (2e nacht Kyoto)</div></div>
+  </div>
+  <div class="card">
+    <h3>Voorbeeld van een dag</h3>
+    <ol class="tl">
+      <li><span class="when">Eerst</span><div><strong>Fushimi Inari</strong><span class="sub">Heiligdom en een stuk van de duizenden rode torii-poorten. Niet helemaal naar de top.</span></div></li>
+      <li><span class="when">Dan</span><div><strong>Ginkaku-ji en Philosopher's Path</strong><span class="sub">Bij bloeiende kersenbloesems rustig wandelen. Nanzen-ji kan erbij als er tijd en energie is.</span></div></li>
+      <li><span class="when">Avond</span><div><strong>Eten bij Shinkiro</strong><span class="sub">Obanzai: huiselijke gerechten uit Kyoto.</span></div></li>
+    </ol>
+  </div>
+  <div class="open">
+    <h3>Alternatief, nog niet bevestigd</h3>
+    <ul><li>Grote koffers vanuit Kyoto naar Osaka sturen, als ophaling en levering op 1 april kunnen</li><li>Ontvangst of verzending via de machiya is niet bevestigd</li></ul>
+  </div>
+</section>
+
+<!-- DAG 6 · 1 APR -->
+<section class="panel loc-osaka" id="d6" data-wd="Do" data-d="1" data-m="apr" data-date="2027-04-01" data-loc="osaka" data-tab="Do 1 apr">
+  <div class="ph">
+    <div class="kick">Dag 6 · Kyoto → Nara → Osaka</div>
+    <h2>Van het oude Japan naar Osaka</h2>
+    <div class="stay"><span>Slapen</span><div>APA Hotel &amp; Resort Osaka Namba Ekimae Tower (1e nacht Osaka)</div></div>
+  </div>
+  <div class="card">
+    <ol class="tl">
+      <li><span class="when soft">Ochtend</span><div><strong>Uitchecken in de machiya</strong><span class="sub">Zijn de grote koffers vooraf verstuurd, dan alleen kleine bagage mee naar Nara. Anders alles mee.</span></div></li>
+    </ol>
+    <h3>Kyoto → Nara · 1 u tot 1 u 15</h3>
+    <ol class="tl">
+      <li><span class="when">Nara</span><div><strong>Nara Park, herten, Todai-ji en de Grote Boeddha</strong><span class="sub">Nara staat voor het oude Japan. Dit is genoeg, we hoeven niet heel Nara te zien.</span></div></li>
+      <li><span class="when soft">Bagage</span><div><strong>Kintetsu Nara Station</strong><span class="sub">Lockers, ook grote en extra grote. Bagagebewaring met personeel is back-up. Er is geen garantie dat er genoeg lockers zijn, dus vooraf nagaan waar de koffers kunnen.</span></div></li>
+    </ol>
+    <h3>Nara → Osaka</h3>
+    <ol class="chain">
+      <li>Terug naar Kintetsu Nara, bagage ophalen</li>
+      <li>Rechtstreeks naar Osaka-Namba<div class="sub">35–40 min, geen overstap</div></li>
+      <li>Paar minuten lopen naar het hotel</li>
+    </ol>
+  </div>
+  <div class="note">Is er nog energie, dan kan je 's avonds al naar Dotonbori.</div>
+</section>
+
+<!-- DAG 7 · 2 APR -->
+<section class="panel loc-osaka" id="d7" data-wd="Vr" data-d="2" data-m="apr" data-date="2027-04-02" data-loc="osaka" data-tab="Vr 2 apr">
+  <div class="ph">
+    <div class="kick">Dag 7 · Osaka, Namba</div>
+    <h2>Osaka op ieders eigen manier</h2>
+    <p>Een volledige dag Osaka. We kunnen samen blijven of ons opsplitsen volgens ieders interesses.</p>
+    <div class="stay"><span>Slapen</span><div>APA Hotel Osaka Namba (2e nacht), dus geen gedoe met bagage</div></div>
+  </div>
+  <div class="card">
+    <h3>Mogelijkheden</h3>
+    <div class="facts" style="padding-top:8px">
+      <span class="fact">Namba</span><span class="fact">Dotonbori</span><span class="fact">Kattencafé</span><span class="fact">Depachika</span><span class="fact">Shoppen</span><span class="fact">Kuromon Market</span><span class="fact">Shinsekai</span><span class="fact">Streetfood</span>
+    </div>
+  </div>
+  <div class="card">
+    <ol class="tl">
+      <li><span class="when">Avond</span><div><strong>Samen eten bij Sennichimae Hatsuse</strong><span class="sub">De enige vaste afspraak: okonomiyaki.</span></div></li>
+    </ol>
+  </div>
+  <div class="open">
+    <h3>Nog te bevestigen</h3>
+    <ul><li>Overwogen: grote koffers via het hotel naar het familieadres in Haiki sturen</li><li>Leverdatum en ontvangst door de familie</li></ul>
+  </div>
+</section>
+
+<!-- DAG 8 · 3 APR -->
+<section class="panel loc-kawatana" id="d8" data-wd="Za" data-d="3" data-m="apr" data-date="2027-04-03" data-loc="kawatana" data-tab="Za 3 apr">
+  <div class="ph">
+    <div class="kick">Dag 8 · Osaka → Himeji → Sasebo → Kawatana</div>
+    <h2>Lange verplaatsing naar Kyushu</h2>
+    <p>De langste treinverplaatsing van de reis.</p>
+    <div class="stay"><span>Slapen</span><div>Seaside Villa N+, Kawatana (1e nacht), voorlopig gereserveerd</div></div>
+  </div>
+  <div class="card">
+    <h3>Osaka-Namba → Himeji</h3>
+    <ol class="chain"><li>Namba</li><li>Metro naar Shin-Osaka</li><li>Shinkansen naar Himeji<div class="sub">Reistijd hangt af van de gekozen verbinding</div></li></ol>
+    <div class="facts">
+      <span class="fact"><b>Fit?</b> Vroeger weg, grote bagage in Himeji achterlaten, Himeji Castle, lunch, terug naar het station.</span>
+      <span class="fact"><b>Moe?</b> Rustige ochtend in Osaka, kasteel overslaan, later vertrekken.</span>
+    </div>
+  </div>
+  <div class="card">
+    <h3>Himeji → Sasebo · 4 u 15</h3>
+    <ol class="tl">
+      <li><time>14:45</time><div><strong>Vertrek uit Himeji</strong><span class="sub">Shinkansen met overstappen. Vooraf reserveren. Kies op het station een ekiben voor onderweg.</span></div></li>
+      <li><time>19:00</time><div><strong>Aankomst in Sasebo</strong><span class="sub">Samen eten, ontbijt en drinken voor morgen kopen, dan met de auto naar Kawatana.</span></div></li>
+    </ol>
+  </div>
+  <div class="open">
+    <h3>Nog te bevestigen</h3>
+    <ul>
+      <li>Himeji Castle: beslissen uiterlijk de dag voordien (2 apr), zodat Shin-Osaka → Himeji gereserveerd kan worden</li>
+      <li>Seaside Villa N+: twee naast elkaar gelegen villa's met parkeerplaats en onsen in de buurt. Uitgangspunt: alle zeven reizigers vier nachten, kosten per persoon gelijk. Definitieve keuze nog niet bevestigd.</li>
+    </ul>
+  </div>
+  <div class="note">Rit naar het familiehuis in Haiki: volgens onze inschatting 25–30 min.</div>
+</section>
+
+<!-- DAG 9 · 4 APR -->
+<section class="panel loc-kawatana" id="d9" data-wd="Zo" data-d="4" data-m="apr" data-date="2027-04-04" data-loc="kawatana" data-tab="Zo 4 apr">
+  <div class="ph">
+    <div class="kick">Dag 9 · Kawatana → Hasami → Kawatana</div>
+    <h2>Lokaal Japan en keramiek</h2>
+    <div class="stay"><span>Slapen</span><div>Seaside Villa N+, Kawatana (2e nacht)</div></div>
+  </div>
+  <div class="card">
+    <ol class="tl">
+      <li><span class="when soft">Ochtend</span><div><strong>Rustig beginnen, met de auto naar Hasami</strong><span class="sub">Hasami-keramiek, pottenbakkerijen, winkelen, kersenbloesems, lokaal eten.</span></div></li>
+      <li><span class="when soft">Festival</span><div><strong>Sakura Toh-sai</strong><span class="sub">Bezoeken als het tijdens ons verblijf plaatsvindt. De datum in 2027 is nog niet bevestigd.</span></div></li>
+      <li><span class="when">Avond</span><div><strong>Sushi bij de ouders thuis</strong><span class="sub">Daarna terug naar de accommodatie in Kawatana.</span></div></li>
+    </ol>
+  </div>
+</section>
+
+<!-- DAG 10 · 5 APR -->
+<section class="panel loc-kawatana" id="d10" data-wd="Ma" data-d="5" data-m="apr" data-date="2027-04-05" data-loc="kawatana" data-tab="Ma 5 apr">
+  <div class="ph">
+    <div class="kick">Dag 10 · Kawatana / Haiki</div>
+    <h2>Familie</h2>
+    <p>Deze dag brengen we door met de ouders. Geen sightseeing gepland en geen lange verplaatsingen.</p>
+    <div class="stay"><span>Slapen</span><div>Seaside Villa N+, Kawatana (3e nacht)</div></div>
+  </div>
+</section>
+
+<!-- DAG 11 · 6 APR -->
+<section class="panel loc-kawatana" id="d11" data-wd="Di" data-d="6" data-m="apr" data-date="2027-04-06" data-loc="kawatana" data-tab="Di 6 apr">
+  <div class="ph">
+    <div class="kick">Dag 11 · Kawatana</div>
+    <h2>Rust en het dagelijkse Japan</h2>
+    <p>Volledig vrije dag. We hoeven niets te doen en plannen bewust niets vast.</p>
+    <div class="stay"><span>Slapen</span><div>Seaside Villa N+, Kawatana (4e nacht)</div></div>
+  </div>
+  <div class="card">
+    <h3>Als je zin en energie hebt</h3>
+    <div class="facts" style="padding-top:8px">
+      <span class="fact">Met de auto naar Sasebo of Kujukushima</span>
+      <span class="fact">Nagasaki, afhankelijk van de omstandigheden</span>
+      <span class="fact">Bij de villa blijven</span>
+      <span class="fact">Naar de nabijgelegen onsen</span>
+    </div>
+  </div>
+</section>
+
+<!-- DAG 12 · 7 APR -->
+<section class="panel loc-tokyo" id="d12" data-wd="Wo" data-d="7" data-m="apr" data-date="2027-04-07" data-loc="tokyo" data-tab="Wo 7 apr">
+  <div class="ph">
+    <div class="kick">Dag 12 · Kawatana → Nagasaki Airport → Tokyo</div>
+    <h2>Van lokaal Japan terug naar de grote stad</h2>
+    <div class="stay"><span>Slapen</span><div>Tokyo: CLASS Shinagawa of Art House HINODE (1e nacht), keuze niet bevestigd</div></div>
+  </div>
+  <div class="card">
+    <ol class="tl">
+      <li><span class="when soft">Ochtend</span><div><strong>Met de auto rechtstreeks naar Nagasaki Airport</strong><span class="sub">Geen bezoek aan Nagasaki-stad en geen huurauto inleveren.</span></div></li>
+      <li><time>13:45</time><div><strong>Vertrek Nagasaki Airport</strong><span class="sub">Vliegtijd 1 u 40. De tickets zijn gekocht.</span></div></li>
+      <li><time>15:25</time><div><strong>Aankomst Haneda</strong><span class="sub">Daarna naar de accommodatie. De rest van de dag is vrij.</span></div></li>
+    </ol>
+  </div>
+  <div class="open">
+    <h3>Nog te bevestigen</h3>
+    <ul><li>Duur van de rit Kawatana → Nagasaki Airport</li><li>Definitieve accommodatie in Tokyo (de laatste twee nachten zijn geboekt)</li></ul>
+  </div>
+</section>
+
+<!-- DAG 13 · 8 APR -->
+<section class="panel loc-tokyo" id="d13" data-wd="Do" data-d="8" data-m="apr" data-date="2027-04-08" data-loc="tokyo" data-tab="Do 8 apr">
+  <div class="ph">
+    <div class="kick">Dag 13 · Tokyo</div>
+    <h2>Modern Tokyo en sumo</h2>
+    <p>De belangrijkste sightseeingdag in Tokyo.</p>
+    <div class="stay"><span>Slapen</span><div>Tokyo (2e nacht)</div></div>
+  </div>
+  <div class="card">
+    <h3>Sumoshow</h3>
+    <ol class="tl">
+      <li><span class="when soft">Idee</span><div><strong>Show met voormalige echte profs</strong><span class="sub">Interessanter dan alleen een ochtendtraining: uitleg over regels, technieken, rituelen en sumocultuur. Liefst geen acteurs in sumokostuum.</span></div></li>
+      <li><span class="when soft">Kandidaat</span><div><strong>SUMOLAND TOKYO SIGNATURE</strong><span class="sub">Nog niet geboekt.</span></div></li>
+    </ol>
+  </div>
+  <div class="card">
+    <h3>Mogelijke combinatie</h3>
+    <ol class="chain"><li>Meiji Jingu</li><li>Harajuku</li><li>Omotesando</li><li>Shibuya<div class="sub">Mode, anime en manga, winkelen, jongerencultuur</div></li></ol>
+  </div>
+  <div class="note">De rest van de dag bepalen we later, volgens waar iedereen zin in heeft.</div>
+</section>
+
+<!-- DAG 14 · 9 APR -->
+<section class="panel loc-tokyo" id="d14" data-wd="Vr" data-d="9" data-m="apr" data-date="2027-04-09" data-loc="tokyo" data-tab="Vr 9 apr">
+  <div class="ph">
+    <div class="kick">Dag 14 · Tokyo → Haneda → België</div>
+    <h2>Laatste dag in Japan</h2>
+    <p>Bewust licht gehouden.</p>
+  </div>
+  <div class="card">
+    <ol class="tl">
+      <li><span class="when soft">Ochtend</span><div><strong>Laatste activiteit, of rustig genieten van Tokyo</strong><span class="sub">Na het uitchecken de bagage achterlaten bij de accommodatie.</span></div></li>
+      <li><span class="when soft">Middag</span><div><strong>Bagage ophalen</strong><span class="sub">Daarna ruim op tijd naar Haneda.</span></div></li>
+      <li><time>19:15</time><div><strong>Vlucht vanaf Haneda</strong></div></li>
+    </ol>
+  </div>
+  <div class="open">
+    <h3>Nog te bevestigen</h3>
+    <ul><li>Bagage achterlaten bij de definitieve accommodatie</li></ul>
+  </div>
+</section>
+
+</main>
+<p class="foot">Gebaseerd op het reisdocument van 13 december 2026. Nog niet bevestigde opties staan als zodanig vermeld.</p>
+
+<script>
+(function(){
+  var panels=[].slice.call(document.querySelectorAll('.panel'));
+  var tabs=document.getElementById('tabs');
+  var btns={};
+  panels.forEach(function(p,i){
+    var b=document.createElement('button');
+    b.type='button'; b.role='tab'; b.id='t-'+p.id; b.setAttribute('aria-controls',p.id);
+    if(p.dataset.kind==='ov'){
+      b.className='tab ov'; b.innerHTML='<b>Overzicht</b>';
+    }else{
+      b.className='tab loc-'+p.dataset.loc;
+      b.innerHTML='<small>'+p.dataset.wd+'</small><b>'+p.dataset.d+'</b>';
+      b.setAttribute('aria-label',p.dataset.tab);
+    }
+    b.addEventListener('click',function(){location.hash=p.id});
+    tabs.appendChild(b); btns[p.id]=b;
+    p.setAttribute('role','tabpanel'); p.setAttribute('aria-labelledby',b.id);
+    if(p.dataset.kind!=='ov'){
+      var prev=panels[i-1], next=panels[i+1];
+      var nav=document.createElement('div'); nav.className='pager';
+      var pb=document.createElement('button'); pb.className='prev'; pb.type='button';
+      pb.innerHTML=prev&&prev.dataset.kind!=='ov'?'← Vorige<small>'+prev.dataset.tab+'</small>':'← Overzicht<small>Alle dagen</small>';
+      pb.addEventListener('click',function(){location.hash=prev?prev.id:'ov'});
+      var nb=document.createElement('button'); nb.className='next'; nb.type='button';
+      if(next){nb.innerHTML='Volgende →<small>'+next.dataset.tab+'</small>';nb.addEventListener('click',function(){location.hash=next.id})}
+      else{nb.innerHTML='Einde<small>Fijne reis</small>';nb.disabled=true}
+      nav.appendChild(pb); nav.appendChild(nb); p.appendChild(nav);
+    }
+  });
+  function today(){
+    var d=new Date(),s=d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);
+    for(var i=0;i<panels.length;i++){if(panels[i].dataset.date===s)return panels[i].id}
+    return 'ov';
+  }
+  function show(id){
+    if(!btns[id])id=today();
+    panels.forEach(function(p){
+      var on=p.id===id; p.hidden=!on;
+      btns[p.id].setAttribute('aria-selected',on?'true':'false');
+      btns[p.id].tabIndex=on?0:-1;
+    });
+    var b=btns[id];
+    try{b.scrollIntoView({inline:'center',block:'nearest'})}catch(e){}
+    window.scrollTo(0,0);
+  }
+  window.addEventListener('hashchange',function(){show(location.hash.slice(1))});
+  tabs.addEventListener('keydown',function(e){
+    var cur=panels.findIndex(function(p){return !p.hidden});
+    var n=e.key==='ArrowRight'?cur+1:e.key==='ArrowLeft'?cur-1:-1;
+    if(n>=0&&n<panels.length){e.preventDefault();location.hash=panels[n].id;btns[panels[n].id].focus()}
+  });
+  show(location.hash.slice(1));
+})();
+</script>
+</body>
+</html>
