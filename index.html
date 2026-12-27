@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Japanreis 2027</title>
-<meta name="claude:search" content="Reisschema voor een familiereis door Japan van 26 maart tot 9 april 2027, met zeven reizigers. Eén tab per dag en een overzichtstab, met tijden, verplaatsingen, overnachtingen en een lijst met nog te bevestigen punten. Gemaakt voor op de telefoon, lijkt op een reisplanner of itinerary-pagina.">
+<meta name="claude:search" content="Reisgids voor een familiereis door Japan van 26 maart tot 9 april 2027 met zeven reizigers. Eén tab per dag plus een overzicht en een praktisch gedeelte, met tijden, treinen, adressen, kaartlinks en wat nog bevestigd moet worden. Gemaakt voor op de telefoon, lijkt op een reisplanner of itinerary-pagina.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
@@ -12,7 +12,7 @@
 /* Layout: sticky scrolling day tabs on top; one panel per day below; location colour keys each tab and panel. */
 :root{
   --bg:#f3f4f7; --card:#ffffff; --ink:#1b2236; --muted:#5d667c; --line:#dfe2ea;
-  --warn:#a8281c; --warn-soft:#fbe9e5;
+  --warn:#a8281c; --warn-soft:#fbe9e5; --ok:#1c6b47; --ok-soft:#e1f2e9;
   --tokyo:#3550c4; --hakone:#2a8a6a; --kyoto:#9a3f86; --osaka:#c2601a; --kawatana:#1b7f9c;
   --font-display:"Shippori Mincho","Hiragino Mincho ProN",Georgia,serif;
   --font-body:"Zen Kaku Gothic New","Hiragino Sans",system-ui,-apple-system,sans-serif;
@@ -21,14 +21,14 @@
 @media (prefers-color-scheme:dark){
   :root:not([data-theme="light"]){
     --bg:#10131d; --card:#181d2b; --ink:#e9ecf5; --muted:#9aa3ba; --line:#2a3145;
-    --warn:#ff8a73; --warn-soft:#3a2420;
+    --warn:#ff8a73; --warn-soft:#3a2420; --ok:#62d29a; --ok-soft:#1d3a2c;
     --tokyo:#8fa2ff; --hakone:#58c9a1; --kyoto:#d98bc8; --osaka:#f2a066; --kawatana:#5ec3df;
     color-scheme:dark;
   }
 }
 :root[data-theme="dark"]{
   --bg:#10131d; --card:#181d2b; --ink:#e9ecf5; --muted:#9aa3ba; --line:#2a3145;
-  --warn:#ff8a73; --warn-soft:#3a2420;
+  --warn:#ff8a73; --warn-soft:#3a2420; --ok:#62d29a; --ok-soft:#1d3a2c;
   --tokyo:#8fa2ff; --hakone:#58c9a1; --kyoto:#d98bc8; --osaka:#f2a066; --kawatana:#5ec3df;
   color-scheme:dark;
 }
@@ -61,13 +61,13 @@ button{font:inherit;color:inherit}
 .tab b{font-family:var(--font-display);font-size:21px;padding-bottom:6px}
 .tab[aria-selected="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .tab[aria-selected="true"] small{color:var(--bg);opacity:.8}
-.tab.ov{min-width:76px}
-.tab.ov b{font-size:15px;font-family:var(--font-body);font-weight:700;padding-bottom:6px}
+.tab.wide{min-width:84px}
+.tab.wide b{font-size:15px;font-family:var(--font-body);font-weight:700;padding-bottom:6px}
 </style>
 <header class="head">
   <div class="kick">België → Japan · 26 maart – 9 april</div>
   <h1>Japanreis 2027</h1>
-  <p>Zeven reizigers, 13 nachten. Tik op een dag, of veeg door de tabs. Het budget staat in <a href="https://tricount.com/toykDTxTdVowNLYKSY" target="_blank" rel="noopener noreferrer">Tricount</a>.</p>
+  <p>7 reizigers, 13 nachten in Japan. Tik op een dag of veeg door de tabs. Alle tijden zijn lokale Japanse tijden. Het budget staat in Tricount.</p>
 </header>
 <div class="bar"><div class="tabs" id="tabs" role="tablist" aria-label="Dagen"></div></div>
 
@@ -79,12 +79,13 @@ main{max-width:640px;margin:0 auto;padding:14px 16px 8px}
 .ph .kick{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--loc,var(--muted))}
 .ph h2{font-size:24px;line-height:1.2;margin-top:4px}
 .ph p{margin:6px 0 0;color:var(--muted);font-size:15px}
-.stay{display:flex;gap:10px;align-items:baseline;margin-top:10px;padding-top:10px;border-top:1px dashed var(--line);font-size:14px}
-.stay span{font-weight:700;color:var(--muted);flex:none;text-transform:uppercase;font-size:12px;letter-spacing:.06em}
+.stay{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line);font-size:14px}
+.stay .lbl{font-weight:700;color:var(--muted);text-transform:uppercase;font-size:12px;letter-spacing:.06em;display:block}
+.stay .meta{color:var(--muted);display:block;margin-top:2px}
 .depart{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:10px 14px;font-size:14px;color:var(--muted)}
 .depart b{color:var(--ink)}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:6px 16px}
-.card h3{font-size:16px;font-family:var(--font-body);font-weight:700;padding:10px 0 2px;color:var(--muted);letter-spacing:.05em;text-transform:uppercase;font-size:12px}
+.card h3{font-family:var(--font-body);font-weight:700;padding:10px 0 2px;color:var(--muted);letter-spacing:.05em;text-transform:uppercase;font-size:12px}
 .tl{list-style:none;margin:0;padding:0}
 .tl li{display:grid;grid-template-columns:62px 1fr;gap:12px;padding:10px 0}
 .tl li+li{border-top:1px dashed var(--line)}
@@ -96,7 +97,7 @@ main{max-width:640px;margin:0 auto;padding:14px 16px 8px}
 .chain li{position:relative;padding:3px 0 3px 22px}
 .chain li::before{content:"";position:absolute;left:5px;top:12px;width:9px;height:9px;border-radius:50%;background:var(--loc,var(--ink))}
 .chain li+li::after{content:"";position:absolute;left:9px;top:-8px;width:2px;height:20px;background:var(--line)}
-.chain .sub{color:var(--muted);font-size:14px}
+.chain .sub{color:var(--muted);font-size:14px;display:block}
 .facts{display:flex;flex-wrap:wrap;gap:8px;padding:2px 0 10px}
 .fact{background:var(--bg);border-radius:8px;padding:5px 10px;font-size:14px}
 .fact b{font-variant-numeric:tabular-nums}
@@ -107,7 +108,13 @@ main{max-width:640px;margin:0 auto;padding:14px 16px 8px}
 .open ul{margin:6px 0 2px;padding-left:20px}
 .open li{margin:3px 0}
 .note{color:var(--muted);font-size:14px;padding:0 2px}
-.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:10px;background:var(--loc,var(--ink));color:var(--card);text-decoration:none;font-weight:700;font-size:15px;margin-top:8px}
+.addr{font-size:14px;color:var(--muted);padding:2px 0 6px;font-style:normal}
+.links{display:flex;flex-wrap:wrap;gap:8px;padding:4px 0 12px}
+.links a{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border:1px solid var(--line);background:var(--bg);border-radius:999px;text-decoration:none;font-size:14px;font-weight:700}
+.links a.main{background:var(--loc,var(--ink));border-color:var(--loc,var(--ink));color:var(--card)}
+.st{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;border-radius:999px;padding:2px 9px;white-space:nowrap}
+.st.ok{background:var(--ok-soft);color:var(--ok)}
+.st.todo{background:var(--warn-soft);color:var(--warn)}
 .pager{display:flex;gap:10px;margin-top:6px}
 .pager button{flex:1;min-height:52px;border:1px solid var(--line);background:var(--card);border-radius:12px;cursor:pointer;font-weight:700;line-height:1.2;padding:6px 10px}
 .pager button small{display:block;font-weight:500;color:var(--muted);font-size:12px}
@@ -117,12 +124,16 @@ main{max-width:640px;margin:0 auto;padding:14px 16px 8px}
 .tbl{width:100%;border-collapse:collapse;font-size:14px}
 .tbl th{text-align:left;color:var(--muted);font-size:12px;letter-spacing:.06em;text-transform:uppercase;padding:8px 6px 4px 0}
 .tbl td{padding:8px 6px 8px 0;border-top:1px dashed var(--line);vertical-align:top}
-.tbl td:first-child{font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+.tbl td:first-child{font-weight:700;font-variant-numeric:tabular-nums}
+.tbl .num{white-space:nowrap}
+.tblwrap{overflow-x:auto}
 .nights{list-style:none;margin:0;padding:6px 0 8px}
 .nights li{display:grid;grid-template-columns:10px 1fr;gap:10px;padding:7px 0}
 .nights li+li{border-top:1px dashed var(--line)}
 .nights i{width:10px;height:10px;border-radius:50%;background:var(--loc);margin-top:7px}
 .nights span{color:var(--muted);font-size:14px;display:block}
+.plist{margin:6px 0 10px;padding-left:20px}
+.plist li{margin:5px 0}
 .foot{max-width:640px;margin:0 auto;padding:6px 16px;color:var(--muted);font-size:13px;text-align:center}
 </style>
 
@@ -131,51 +142,70 @@ main{max-width:640px;margin:0 auto;padding:14px 16px 8px}
 <!-- OVERZICHT -->
 <section class="panel" id="ov" data-tab="Overzicht" data-kind="ov">
   <div class="ph">
-    <div class="kick">Overzicht</div>
-    <h2>Zoveel mogelijk verschillende kanten van Japan</h2>
-    <p>Modern Japan, natuur en onsen, traditioneel Japan, het oude Japan, volkse cultuur van Osaka, lokaal leven en ambacht, en tot slot modern Tokyo. Geen uitputtingsslag: ook rustdagen.</p>
+    <div class="kick">Het idee achter de reis</div>
+    <h2>Verschillende kanten van Japan, geen uitputtingsslag</h2>
+    <p>Het doel is niet zoveel mogelijk beroemde bezienswaardigheden af te vinken. Vrije tijd mag echt vrije tijd blijven. We kunnen samen op pad gaan of ons opsplitsen volgens ieders interesses.</p>
+  </div>
+  <div class="card">
+    <h3>De reis in één oogopslag</h3>
+    <div class="tblwrap"><table class="tbl">
+      <thead><tr><th>Datum</th><th>Plaats / programma</th><th>Nachten</th></tr></thead>
+      <tbody>
+        <tr><td class="num">26 mrt</td><td>Vertrek uit België, overnachting in het vliegtuig</td><td>—</td></tr>
+        <tr><td class="num">27 mrt</td><td>Aankomst Haneda, rustig in Shinagawa, Tokyo</td><td>1</td></tr>
+        <tr><td class="num">28–29 mrt</td><td>Hakone-Yumoto, daarna ryokan Tonosawa</td><td>2</td></tr>
+        <tr><td class="num">30–31 mrt</td><td>Kyoto, traditioneel stadshuis (machiya)</td><td>2</td></tr>
+        <tr><td class="num">1 apr</td><td>Via Nara naar Osaka</td><td></td></tr>
+        <tr><td class="num">2 apr</td><td>Osaka, vrije dag</td><td>2</td></tr>
+        <tr><td class="num">3 apr</td><td>Via Himeji en Hakata naar Kawatana</td><td></td></tr>
+        <tr><td class="num">4–6 apr</td><td>Hasami, familie en vrije tijd</td><td>4</td></tr>
+        <tr><td class="num">7 apr</td><td>Nagasaki Airport → Haneda</td><td></td></tr>
+        <tr><td class="num">8 apr</td><td>Tokyo, sumoshow als kandidaat</td><td>2</td></tr>
+        <tr><td class="num">9 apr</td><td>Laatste vrije tijd, Haneda 19:15</td><td>—</td></tr>
+      </tbody>
+    </table></div>
   </div>
   <div class="card">
     <h3>Overnachtingen · 13 nachten</h3>
     <ul class="nights">
       <li class="loc-tokyo"><i></i><div><b>Tokyo, Shinagawa · 1 nacht</b><span>CLASS Shinagawa · 27 mrt</span></div></li>
-      <li class="loc-hakone"><i></i><div><b>Hakone · 2 nachten</b><span>Vakantiehuis in Hakone-Yumoto (28 mrt) · Tonosawa Ichinoyu Honkan, ryokan (29 mrt)</span></div></li>
-      <li class="loc-kyoto"><i></i><div><b>Kyoto · 2 nachten</b><span>Machiya, 3 min van Kiyomizu-Gojo Station · 30 en 31 mrt</span></div></li>
-      <li class="loc-osaka"><i></i><div><b>Osaka, Namba · 2 nachten</b><span>APA Hotel &amp; Resort Osaka Namba Ekimae Tower · 1 en 2 apr</span></div></li>
-      <li class="loc-kawatana"><i></i><div><b>Kawatana · 4 nachten</b><span>Seaside Villa N+, twee naast elkaar gelegen villa's (voorlopig gereserveerd) · 3 t/m 6 apr</span></div></li>
-      <li class="loc-tokyo"><i></i><div><b>Tokyo · 2 nachten</b><span>CLASS Shinagawa of Art House HINODE (keuze nog niet bevestigd) · 7 en 8 apr</span></div></li>
+      <li class="loc-hakone"><i></i><div><b>Hakone · 2 nachten</b><span>Vakantiehuis in Hakone-Yumoto (28 mrt) · Tonosawa Ichinoyu Honkan (29 mrt)</span></div></li>
+      <li class="loc-kyoto"><i></i><div><b>Kyoto · 2 nachten</b><span>Machiya bij Kiyomizu-Gojo · 30 en 31 mrt</span></div></li>
+      <li class="loc-osaka"><i></i><div><b>Osaka · 2 nachten</b><span>APA Hotel &amp; Resort Osaka Namba Ekimae Tower · 1 en 2 apr</span></div></li>
+      <li class="loc-kawatana"><i></i><div><b>Kawatana · 4 nachten</b><span>Seaside Villa N+, twee villa's (definitief gereserveerd) · 3 t/m 6 apr</span></div></li>
+      <li class="loc-tokyo"><i></i><div><b>Tokyo · 2 nachten</b><span>Smile Hotel Tokyo Nihombashi · 7 en 8 apr</span></div></li>
     </ul>
   </div>
   <div class="card">
-    <h3>Belangrijkste verplaatsingen</h3>
-    <table class="tbl">
-      <thead><tr><th>Dag</th><th>Traject</th><th>Duur</th></tr></thead>
-      <tbody>
-        <tr><td>28/3</td><td>Shinagawa → Hakone</td><td>1,5–2 u</td></tr>
-        <tr><td>30/3</td><td>Hakone → Kyoto</td><td>3,5–4 u</td></tr>
-        <tr><td>1/4</td><td>Kyoto → Nara<br>Nara → Osaka-Namba</td><td>1–1,25 u<br>35–40 min</td></tr>
-        <tr><td>3/4</td><td>Osaka-Namba → Himeji<br>Himeji → Sasebo</td><td>nog te bevestigen<br>4 u 15 min</td></tr>
-        <tr><td>7/4</td><td>Kawatana → Nagasaki Airport<br>Nagasaki Airport → Haneda</td><td>nog te bevestigen<br>1 u 40 min</td></tr>
-      </tbody>
-    </table>
+    <h3>Welke kant van Japan waar?</h3>
+    <ul class="plist">
+      <li><b>Tokyo</b> (begin): eerste kennismaking met modern Japan</li>
+      <li><b>Hakone:</b> natuur, Mount Fuji, onsen en ryokan</li>
+      <li><b>Kyoto:</b> traditioneel Japan, tempels, heiligdommen en machiya</li>
+      <li><b>Nara:</b> het oude Japan, de Grote Boeddha en de herten</li>
+      <li><b>Osaka:</b> eten, volkse cultuur en stedelijke energie</li>
+      <li><b>Himeji:</b> kastelen en het Japan van de samoerai</li>
+      <li><b>Haiki &amp; Hasami:</b> familie, lokaal leven en ambacht</li>
+      <li><b>Nagasaki</b> (optioneel): havenstad, buitenlandse contacten en invloeden</li>
+      <li><b>Tokyo</b> (einde): modern Japan en sumo</li>
+    </ul>
   </div>
   <div class="card">
-    <h3>Ritme van de reis</h3>
+    <h3>Het ritme van de reis</h3>
     <div class="facts" style="padding-top:8px">
       <span class="fact"><b>Zware dagen:</b> 30 mrt, 3 apr, 7 apr</span>
-      <span class="fact"><b>Rustig:</b> 28 mrt overdag, 2 apr, 5 apr, 6 apr</span>
+      <span class="fact"><b>Rustig:</b> 28 mrt, 2 apr, 5 apr, 6 apr</span>
     </div>
   </div>
   <div class="open">
     <h3>Nog te bevestigen</h3>
     <ul>
-      <li>Grote koffers vooruit sturen (naar Osaka op 1 apr, of naar Haiki op 2 apr): ophaling, leverdatum, ontvangst</li>
-      <li>Himeji Castle: beslissen uiterlijk 2 apr, dan Shinkansen reserveren</li>
-      <li>Seaside Villa N+: definitieve keuze</li>
-      <li>Accommodatie Tokyo op 7 en 8 apr, en bagage achterlaten op 9 apr</li>
-      <li>Sakura Toh-sai in Hasami: datum in 2027</li>
-      <li>Sumoshow op 8 apr: nog niet geboekt</li>
-      <li>Rit Kawatana → Nagasaki Airport op 7 apr: duur</li>
+      <li>28 mrt: Shinkansen Shinagawa → Odawara (flexibel, niet gekocht)</li>
+      <li>31 mrt Shinkiro en 2 apr Hatsuse: reserveren voor zeven, uur nog open</li>
+      <li>3 apr: Shin-Osaka → Himeji en Hakata → Haiki (Midori) nog reserveren</li>
+      <li>4 apr: Sakura Toh-sai alleen als het festival op die dag valt</li>
+      <li>8 apr: sumoshow, uur, prijs en zeven plaatsen nog open</li>
+      <li>Grote koffers via de koerier: afhaal- en leverdatum</li>
     </ul>
   </div>
 </section>
@@ -185,47 +215,52 @@ main{max-width:640px;margin:0 auto;padding:14px 16px 8px}
   <div class="depart"><b>Vr 26 maart:</b> vertrek uit België, overnachting in het vliegtuig.</div>
   <div class="ph">
     <div class="kick">Dag 1 · Tokyo, Shinagawa</div>
-    <h2>Eerste kennismaking met modern Japan</h2>
-    <div class="stay"><span>Slapen</span><div>CLASS Shinagawa, Higashi-Shinagawa (1e nacht)</div></div>
+    <h2>Aankomen in Japan</h2>
+    <div class="stay"><span class="lbl">Slapen</span>CLASS Shinagawa (1 nacht)<span class="meta">Check-in vanaf 15:00 · check-out 28 mrt uiterlijk 10:00</span></div>
   </div>
   <div class="card">
     <ol class="tl">
       <li><time>±13:00</time><div><strong>Aankomst Haneda Airport</strong></div></li>
-      <li><time>15:00</time><div><strong>Check-in CLASS Shinagawa</strong><span class="sub">Inchecken kan vanaf 15:00.</span>
-        <a class="btn" href="https://www.booking.com/Share-ku2j3Q" rel="noopener">Boeking op Booking.com</a></div></li>
-      <li><span class="when soft">Rest</span><div><strong>Rustig aankomen</strong><span class="sub">Iets eten, korte wandeling, convenience store binnenlopen en de eerste indrukken opnemen. Bewust geen echte sightseeing na de lange vlucht.</span></div></li>
+      <li><time>15:00</time><div><strong>Naar CLASS Shinagawa, Higashi-Shinagawa</strong><span class="sub">Inchecken kan vanaf 15:00.</span></div></li>
+      <li><span class="when soft">Rest</span><div><strong>Rustig aankomen</strong><span class="sub">Geen echte sightseeing na de lange vlucht: iets eten, een korte wandeling, een convenience store en rust.</span></div></li>
     </ol>
+    <address class="addr">CLASS Shinagawa, 1-29-28 Higashi-Shinagawa, Shinagawa-ku, Tokyo</address>
+    <div class="links">
+      <a class="main" href="https://www.booking.com/Share-ku2j3Q" rel="noopener">Boeking</a>
+      <a href="https://www.google.com/maps/search/?api=1&amp;query=CLASS+Shinagawa%2C+1-29-28+Higashi-Shinagawa%2C+Shinagawa-ku%2C+Tokyo+Japan" rel="noopener">Kaart</a>
+      <a href="https://www.booking.com/hotel/jp/class-shinagawa.en-gb.html" rel="noopener">Accommodatie</a>
+    </div>
   </div>
-  <div class="goal"><b>Belangrijkste doel:</b> aankomen in Japan en herstellen van de jetlag.</div>
-  <div class="open">
-    <h3>Nog te bevestigen</h3>
-    <ul>
-      <li>Optie: grote koffers vanuit CLASS Shinagawa rechtstreeks naar APA Hotel Osaka sturen, levering op 1 april</li>
-      <li>Ophaling bij het appartement of afgifte bij een Yamato-punt wordt onderzocht, plus leverdatum en ontvangst door het hotel</li>
-      <li>Dan houden we voor Hakone en Kyoto bagage voor vier nachten bij ons</li>
-    </ul>
-  </div>
+  <div class="note">Na het uitchecken op 28 maart kan de bagage nog bij de accommodatie blijven tot het vertrek naar Hakone. Geef de verwachte aankomsttijd vooraf door.</div>
 </section>
 
 <!-- DAG 2 · 28 MRT -->
 <section class="panel loc-hakone" id="d2" data-wd="Zo" data-d="28" data-m="mrt" data-date="2027-03-28" data-loc="hakone" data-tab="Zo 28 mrt">
   <div class="ph">
     <div class="kick">Dag 2 · Tokyo → Hakone-Yumoto</div>
-    <h2>Rustig in Tokyo, later naar Hakone</h2>
-    <p>Het vertrekuur is bewust flexibel. De familie mag liever vroeger naar Hakone.</p>
-    <div class="stay"><span>Slapen</span><div>Vakantiehuis in Hakone-Yumoto (1e nacht Hakone)</div></div>
+    <h2>Rustig naar Hakone</h2>
+    <p>Het vertrekuur is bewust flexibel.</p>
+    <div class="stay"><span class="lbl">Slapen</span>Vakantiehuis in Hakone-Yumoto (1e nacht Hakone)<span class="meta">Check-in vanaf 15:00 · check-out 29 mrt uiterlijk 10:00</span></div>
   </div>
   <div class="card">
     <h3>Verplaatsing</h3>
     <ol class="chain">
-      <li>Taxi CLASS Shinagawa → Shinagawa Station<div class="sub">Praktisch met zeven personen en bagage</div></li>
-      <li>Shinkansen naar Odawara<div class="sub">Kodama, of een Hikari die in Odawara stopt. Geen vast uur.</div></li>
-      <li>Hakone Tozan Line naar Hakone-Yumoto</li>
-      <li>±700 m te voet naar het vakantiehuis</li>
+      <li>Uitchecken in Shinagawa uiterlijk 10:00<span class="sub">Taxi naar Shinagawa Station is praktisch met zeven personen en bagage</span></li>
+      <li>Shinkansen Shinagawa → Odawara<span class="sub">Kodama, of een Hikari die in Odawara stopt. Nog geen vast uur, eventueel vooraf reserveren.</span></li>
+      <li>Odawara → Hakone-Yumoto met de Hakone Tozan-trein</li>
+      <li>Circa 700 m te voet naar het vakantiehuis</li>
     </ol>
-    <div class="facts"><span class="fact">Trein <b>50–60 min</b></span><span class="fact">Hotel → huis <b>1,5–2 u</b></span></div>
+    <div class="facts"><span class="fact">Trein <b>50–60 min</b></span><span class="fact">Totaal met bagage <b>1,5–2 u</b></span></div>
+    <address class="addr">220-1 Yumoto, Hakone-machi, Kanagawa 250-0311</address>
+    <div class="links">
+      <a class="main" href="https://www.google.com/maps/search/?api=1&amp;query=220-1+Yumoto%2C+Hakone-machi%2C+Kanagawa+250-0311+Japan" rel="noopener">Kaart vakantiehuis</a>
+      <a href="https://www.google.com/maps/search/?api=1&amp;query=Shinagawa+Station+Japan" rel="noopener">Shinagawa Station</a>
+      <a href="https://www.google.com/maps/search/?api=1&amp;query=Odawara+Station+Japan" rel="noopener">Odawara Station</a>
+      <a href="https://www.google.com/maps/search/?api=1&amp;query=Hakone-Yumoto+Station+Japan" rel="noopener">Hakone-Yumoto Station</a>
+    </div>
   </div>
-  <div class="goal"><b>Na aankomst:</b> geen sightseeing meer. Eten, eventueel boodschappen en rusten. Bagage mag na het uitchecken blijven staan tot vertrek.</div>
+  <div class="goal"><b>Na aankomst:</b> eten, eventueel boodschappen doen en rusten. Geen verdere sightseeing nodig.</div>
+  <div class="open"><h3>Nog te bevestigen</h3><ul><li>Shinkansen Shinagawa → Odawara: nog niet gekocht, flexibel</li></ul></div>
 </section>
 
 <!-- DAG 3 · 29 MRT -->
@@ -233,21 +268,30 @@ main{max-width:640px;margin:0 auto;padding:14px 16px 8px}
   <div class="ph">
     <div class="kick">Dag 3 · Hakone</div>
     <h2>Natuur, Mount Fuji, onsen en ryokan</h2>
-    <p>De belangrijkste sightseeingdag in Hakone. We hoeven zeker niet alles te doen.</p>
-    <div class="stay"><span>Slapen</span><div>Tonosawa Ichinoyu Honkan, ryokan (2e nacht Hakone)</div></div>
-  </div>
-  <div class="card">
-    <h3>Mogelijke route</h3>
-    <ol class="chain">
-      <li>Hakone-Yumoto</li><li>Gora</li><li>Sounzan</li><li>Owakudani</li><li>Togendai</li><li>Lake Ashi<div class="sub">Bij helder weer hopen we Mount Fuji te zien.</div></li>
-      <li>Eventueel: Moto-Hakone en Hakone Shrine<div class="sub">Alleen als iedereen nog energie heeft.</div></li>
-    </ol>
+    <p>De belangrijkste sightseeingdag in Hakone. We hoeven niet alles te doen.</p>
+    <div class="stay"><span class="lbl">Slapen</span>Tonosawa Ichinoyu Honkan (2e nacht Hakone)<span class="meta">Check-in vanaf 15:00 · check-out 30 mrt uiterlijk 10:00</span></div>
   </div>
   <div class="card">
     <ol class="tl">
-      <li><time>17:30</time><div><strong>Uiterlijk aankomst bij de ryokan</strong><span class="sub">Wordt het later, dan krijgt de ryokan voorrang op extra sightseeing.</span></div></li>
-      <li><span class="when soft">Namiddag</span><div><strong>Tonosawa Ichinoyu Honkan</strong><span class="sub">Onsen, yukata, traditionele ryokan, Japans avondeten en Japans ontbijt.</span></div></li>
+      <li><time>10:00</time><div><strong>Uitchecken uit het vakantiehuis</strong><span class="sub">Vertrek bij voorkeur rond 8:00–8:30. Eerst de bagage naar Ichinoyu Honkan brengen, daarna vroeg beginnen aan de sightseeing om de drukte voor te zijn.</span></div></li>
+      <li><time>17:30</time><div><strong>Uiterlijk bij de ryokan</strong><span class="sub">Het avondeten wordt op een vast tijdstip geserveerd.</span></div></li>
     </ol>
+    <h3>Mogelijke route</h3>
+    <ol class="chain">
+      <li>Hakone-Yumoto</li><li>Gora</li><li>Sounzan</li><li>Owakudani</li><li>Togendai</li><li>Lake Ashi<span class="sub">Bij helder weer hopen we Mount Fuji te zien.</span></li>
+      <li>Eventueel: Moto-Hakone en Hakone Shrine<span class="sub">Alleen als iedereen nog energie en tijd heeft.</span></li>
+    </ol>
+  </div>
+  <div class="card">
+    <h3>Ryokan</h3>
+    <p style="margin:6px 0 4px">Onsen, yukata, traditioneel Japans avondeten en ontbijt zijn onderdeel van dit verblijf.</p>
+    <address class="addr">Tonosawa Ichinoyu Honkan, 90 Tonosawa, Hakone, Kanagawa 250-0315</address>
+    <div class="links">
+      <a class="main" href="https://www.google.com/maps/search/?api=1&amp;query=Tonosawa+Ichinoyu+Honkan%2C+90+Tonosawa%2C+Hakone%2C+Kanagawa+250-0315+Japan" rel="noopener">Kaart</a>
+      <a href="https://www.ichinoyu.co.jp/facilities/honkan/" rel="noopener">Ryokanwebsite</a>
+      <a href="https://www.ichinoyu.co.jp/facilities/honkan/honkan-access/" rel="noopener">Toegang</a>
+      <a href="https://www.hakonenavi.jp/spot/868" rel="noopener">Adres</a>
+    </div>
   </div>
 </section>
 
@@ -257,29 +301,35 @@ main{max-width:640px;margin:0 auto;padding:14px 16px 8px}
     <div class="kick">Dag 4 · Hakone → Kyoto</div>
     <h2>Van de natuur naar traditioneel Japan</h2>
     <p>Zware verplaatsingsdag.</p>
-    <div class="stay"><span>Slapen</span><div>Machiya bij Kiyomizu-Gojo Station (1e nacht Kyoto)</div></div>
+    <div class="stay"><span class="lbl">Slapen</span>Machiya bij Kiyomizu-Gojo (1e nacht Kyoto)<span class="meta">Bagage vanaf 12:00 · check-in vanaf 16:00 · check-out 1 apr uiterlijk 11:00</span></div>
   </div>
   <div class="card">
     <ol class="tl">
-      <li><span class="when soft">Ochtend</span><div><strong>Japans ontbijt in Ichinoyu</strong><span class="sub">Daarna vertrekken we richting Kyoto.</span></div></li>
+      <li><span class="when soft">Ochtend</span><div><strong>Japans ontbijt in Ichinoyu</strong><span class="sub">Geen extra sightseeing in Hakone. Uitchecken uiterlijk 10:00.</span></div></li>
+      <li><time>±11:00</time><div><strong>Aankomst in Odawara</strong><span class="sub">Bus naar Hakone-Yumoto, trein naar Odawara. Zo is er ruim tijd voor de Shinkansen.</span></div></li>
     </ol>
-    <h3>Verplaatsing</h3>
+    <h3>Shinkansen <span class="st ok">Gekocht</span></h3>
+    <ol class="tl">
+      <li><time>12:07</time><div><strong>Odawara, Hikari 641</strong><span class="sub">N700, 16 rijtuigen, rechtstreeks</span></div></li>
+      <li><time>14:12</time><div><strong>Aankomst Kyoto</strong><span class="sub">Reistijd 2 u 5 min. De zitplaatsen worden circa een maand vooraf toegewezen.</span></div></li>
+    </ol>
     <ol class="chain">
-      <li>Tonosawa → Hakone-Yumoto → Odawara<div class="sub">±30–45 min</div></li>
-      <li>Tokaido Shinkansen Odawara → Kyoto<div class="sub">±2 u. Vooraf reserveren.</div></li>
-      <li>Kyoto Station → machiya<div class="sub">±20–30 min, de machiya ligt 3 min lopen van Kiyomizu-Gojo Station</div></li>
+      <li>Kyoto Station → machiya met de taxi<span class="sub">Reistijd hangt van het verkeer af</span></li>
     </ol>
-    <div class="facts"><span class="fact">Totaal <b>3,5–4 u</b></span></div>
   </div>
   <div class="card">
     <h3>Machiya</h3>
-    <ol class="tl">
-      <li><time>12:00</time><div><strong>Bagage achterlaten kan vanaf nu</strong><span class="sub">Geen permanent personeel en geen aparte bagageruimte.</span></div></li>
-      <li><time>16:00</time><div><strong>Check-in</strong><span class="sub">Tot dan lunchen, een café bezoeken of in de buurt wandelen. Na het uitchecken is bagagebewaring niet mogelijk.</span></div></li>
-      <li><span class="when soft">Avond</span><div><strong>Eerst uitrusten</strong><span class="sub">Eten kan met bereide gerechten en snacks uit een gewone supermarkt, samen in de machiya.</span></div></li>
-    </ol>
+    <ul class="plist">
+      <li>Bagage achterlaten kan vanaf 12:00, inchecken vanaf 16:00.</li>
+      <li>Geen bagagebewaring na het uitchecken op 1 april.</li>
+      <li>Tot de check-in: lunch, koffie en rust. Eventueel later Kiyomizu-dera, Sannenzaka, Ninenzaka of Higashiyama.</li>
+      <li>Avondeten beslissen we ter plaatse.</li>
+    </ul>
+    <address class="addr">70-6 Honmachi 2-chōme, Higashiyama-ku, Kyōto-shi, Kyōto-fu 605-0981 · circa 3 min wandelen van Kiyomizu-Gojo Station</address>
+    <div class="links">
+      <a class="main" href="https://www.google.com/maps/search/?api=1&amp;query=70-6+Honmachi+2-ch%C5%8Dme%2C+Higashiyama-ku%2C+Ky%C5%8Dto-shi%2C+Ky%C5%8Dto-fu+605-0981+Japan" rel="noopener">Kaart machiya</a>
+    </div>
   </div>
-  <div class="note">Is er iemand nog fit, dan kan later: Kiyomizu-dera → Sannenzaka → Ninenzaka → Higashiyama. Misschien is er in 2027 een avondopenstelling van Kiyomizu-dera.</div>
 </section>
 
 <!-- DAG 5 · 31 MRT -->
@@ -287,21 +337,30 @@ main{max-width:640px;margin:0 auto;padding:14px 16px 8px}
   <div class="ph">
     <div class="kick">Dag 5 · Kyoto</div>
     <h2>Traditioneel Kyoto</h2>
-    <p>Nog niet definitief ingevuld. Wat we echt doen, beslissen we samen als familie.</p>
-    <div class="stay"><span>Slapen</span><div>Machiya bij Kiyomizu-Gojo Station (2e nacht Kyoto)</div></div>
+    <p>Nog niet definitief ingevuld. Wat we bezoeken, beslissen we samen als familie.</p>
+    <div class="stay"><span class="lbl">Slapen</span>Machiya bij Kiyomizu-Gojo (2e nacht Kyoto)</div>
   </div>
   <div class="card">
-    <h3>Voorbeeld van een dag</h3>
+    <h3>Mogelijk model</h3>
     <ol class="tl">
-      <li><span class="when">Eerst</span><div><strong>Fushimi Inari</strong><span class="sub">Heiligdom en een stuk van de duizenden rode torii-poorten. Niet helemaal naar de top.</span></div></li>
-      <li><span class="when">Dan</span><div><strong>Ginkaku-ji en Philosopher's Path</strong><span class="sub">Bij bloeiende kersenbloesems rustig wandelen. Nanzen-ji kan erbij als er tijd en energie is.</span></div></li>
-      <li><span class="when">Avond</span><div><strong>Eten bij Shinkiro</strong><span class="sub">Obanzai: huiselijke gerechten uit Kyoto.</span></div></li>
+      <li><span class="when">Eerst</span><div><strong>Fushimi Inari</strong><span class="sub">Een stuk van de duizenden rode torii-poorten.</span></div></li>
+      <li><span class="when">Dan</span><div><strong>Philosopher's Path</strong></div></li>
+      <li><span class="when">Avond</span><div><strong>Samen eten bij Shinkiro</strong><span class="sub">Obanzai, huiselijke gerechten uit Kyoto.</span></div></li>
     </ol>
+    <div class="links">
+      <a href="https://www.google.com/maps/search/?api=1&amp;query=Fushimi+Inari+Taisha+Kyoto+Japan" rel="noopener">Fushimi Inari</a>
+      <a href="https://www.google.com/maps/search/?api=1&amp;query=Philosopher%E2%80%99s+Path+Kyoto+Japan" rel="noopener">Philosopher's Path</a>
+    </div>
   </div>
-  <div class="open">
-    <h3>Alternatief, nog niet bevestigd</h3>
-    <ul><li>Grote koffers vanuit Kyoto naar Osaka sturen, als ophaling en levering op 1 april kunnen</li><li>Ontvangst of verzending via de machiya is niet bevestigd</li></ul>
+  <div class="card">
+    <h3>Shinkiro (ごはんや 蜃氣楼)</h3>
+    <address class="addr">6-361 Miyagawasuji, Higashiyama-ku, Kyoto</address>
+    <div class="links">
+      <a class="main" href="https://www.google.com/maps/search/?api=1&amp;query=Shinkiro+(%E3%81%94%E3%81%AF%E3%82%93%E3%82%84+%E8%9C%83%E6%B0%A3%E6%A5%BC)%2C+6-361+Miyagawasuji%2C+Higashiyama-ku%2C+Kyoto+Japan" rel="noopener">Kaart</a>
+      <a href="https://www.mrmd.co.jp/shinkiro/" rel="noopener">Restaurantwebsite</a>
+    </div>
   </div>
+  <div class="open"><h3>Nog te bevestigen</h3><ul><li>Reservering en uur bij Shinkiro, voor zeven personen</li></ul></div>
 </section>
 
 <!-- DAG 6 · 1 APR -->
@@ -309,83 +368,107 @@ main{max-width:640px;margin:0 auto;padding:14px 16px 8px}
   <div class="ph">
     <div class="kick">Dag 6 · Kyoto → Nara → Osaka</div>
     <h2>Van het oude Japan naar Osaka</h2>
-    <div class="stay"><span>Slapen</span><div>APA Hotel &amp; Resort Osaka Namba Ekimae Tower (1e nacht Osaka)</div></div>
+    <div class="stay"><span class="lbl">Slapen</span>APA Hotel &amp; Resort Osaka Namba Ekimae Tower (1e nacht Osaka)<span class="meta">Check-in vanaf 15:00 · check-out 3 apr uiterlijk 10:00</span></div>
   </div>
   <div class="card">
     <ol class="tl">
-      <li><span class="when soft">Ochtend</span><div><strong>Uitchecken in de machiya</strong><span class="sub">Zijn de grote koffers vooraf verstuurd, dan alleen kleine bagage mee naar Nara. Anders alles mee.</span></div></li>
+      <li><time>11:00</time><div><strong>Uiterlijk uitchecken uit de machiya</strong><span class="sub">Geen bagagebewaring na het uitchecken.</span></div></li>
+      <li><span class="when soft">Bagage</span><div><strong>Grote koffers</strong><span class="sub">Zijn ze vooraf naar Osaka gestuurd, dan alleen kleine bagage mee. Anders in een grote of extra grote locker bij Kintetsu Nara Station (bemande bagagebewaring is het alternatief). Beschikbaarheid niet gegarandeerd.</span></div></li>
+      <li><time>±13:00</time><div><strong>Kyoto Station → Kintetsu Nara Station</strong><span class="sub">Kintetsu-trein, circa 1–1¼ u. Aankomst rond 13:00 kan prima.</span></div></li>
+      <li><span class="when">Nara</span><div><strong>Nara Park, herten, Todai-ji en de Grote Boeddha</strong><span class="sub">Circa 3–4 uur is voldoende. Geen extra tempels nodig.</span></div></li>
+      <li><time>16:00–17:00</time><div><strong>Terug naar het station</strong><span class="sub">Bagage ophalen en rechtstreeks met Kintetsu naar Osaka-Namba, circa 35–40 min. Daarna naar het hotel.</span></div></li>
     </ol>
-    <h3>Kyoto → Nara · 1 u tot 1 u 15</h3>
-    <ol class="tl">
-      <li><span class="when">Nara</span><div><strong>Nara Park, herten, Todai-ji en de Grote Boeddha</strong><span class="sub">Nara staat voor het oude Japan. Dit is genoeg, we hoeven niet heel Nara te zien.</span></div></li>
-      <li><span class="when soft">Bagage</span><div><strong>Kintetsu Nara Station</strong><span class="sub">Lockers, ook grote en extra grote. Bagagebewaring met personeel is back-up. Er is geen garantie dat er genoeg lockers zijn, dus vooraf nagaan waar de koffers kunnen.</span></div></li>
-    </ol>
-    <h3>Nara → Osaka</h3>
-    <ol class="chain">
-      <li>Terug naar Kintetsu Nara, bagage ophalen</li>
-      <li>Rechtstreeks naar Osaka-Namba<div class="sub">35–40 min, geen overstap</div></li>
-      <li>Paar minuten lopen naar het hotel</li>
-    </ol>
+    <address class="addr">APA Hotel &amp; Resort Osaka Namba Ekimae Tower, 1-2-13 Minatomachi, Naniwa-ku, Osaka</address>
+    <div class="links">
+      <a class="main" href="https://www.google.com/maps/search/?api=1&amp;query=APA+Hotel+%26+Resort+Osaka+Namba+Ekimae+Tower%2C+1-2-13+Minatomachi%2C+Naniwa-ku%2C+Osaka+Japan" rel="noopener">Kaart hotel</a>
+      <a href="https://www.apahotel.com/resort/osaka-namba-ekimae-tower/" rel="noopener">Hotelwebsite</a>
+      <a href="https://www.google.com/maps/search/?api=1&amp;query=Kintetsu+Nara+Station+Japan" rel="noopener">Kintetsu Nara</a>
+      <a href="https://www.google.com/maps/search/?api=1&amp;query=Todai-ji+Nara+Japan" rel="noopener">Todai-ji</a>
+      <a href="https://www.google.com/maps/search/?api=1&amp;query=Osaka-Namba+Station+Japan" rel="noopener">Osaka-Namba</a>
+    </div>
   </div>
-  <div class="note">Is er nog energie, dan kan je 's avonds al naar Dotonbori.</div>
 </section>
 
 <!-- DAG 7 · 2 APR -->
 <section class="panel loc-osaka" id="d7" data-wd="Vr" data-d="2" data-m="apr" data-date="2027-04-02" data-loc="osaka" data-tab="Vr 2 apr">
   <div class="ph">
-    <div class="kick">Dag 7 · Osaka, Namba</div>
+    <div class="kick">Dag 7 · Osaka</div>
     <h2>Osaka op ieders eigen manier</h2>
-    <p>Een volledige dag Osaka. We kunnen samen blijven of ons opsplitsen volgens ieders interesses.</p>
-    <div class="stay"><span>Slapen</span><div>APA Hotel Osaka Namba (2e nacht), dus geen gedoe met bagage</div></div>
+    <p>We kunnen samen blijven of ons opsplitsen volgens ieders interesses. We hoeven niet alles samen te doen.</p>
+    <div class="stay"><span class="lbl">Slapen</span>APA Hotel Osaka Namba (2e nacht Osaka)</div>
   </div>
   <div class="card">
     <h3>Mogelijkheden</h3>
     <div class="facts" style="padding-top:8px">
-      <span class="fact">Namba</span><span class="fact">Dotonbori</span><span class="fact">Kattencafé</span><span class="fact">Depachika</span><span class="fact">Shoppen</span><span class="fact">Kuromon Market</span><span class="fact">Shinsekai</span><span class="fact">Streetfood</span>
+      <span class="fact">Namba</span><span class="fact">Dotonbori</span><span class="fact">Kattencafé</span><span class="fact">Depachika</span><span class="fact">Shoppen</span>
+    </div>
+    <div class="note" style="padding-bottom:8px">Een depachika is de voedingsafdeling van een warenhuis.</div>
+    <div class="links">
+      <a href="https://www.google.com/maps/search/?api=1&amp;query=Namba+Osaka+Japan" rel="noopener">Namba</a>
+      <a href="https://www.google.com/maps/search/?api=1&amp;query=Dotonbori+Osaka+Japan" rel="noopener">Dotonbori</a>
     </div>
   </div>
   <div class="card">
-    <ol class="tl">
-      <li><span class="when">Avond</span><div><strong>Samen eten bij Sennichimae Hatsuse</strong><span class="sub">De enige vaste afspraak: okonomiyaki.</span></div></li>
-    </ol>
+    <h3>Eén vaste afspraak</h3>
+    <ol class="tl"><li><span class="when">Avond</span><div><strong>Samen okonomiyaki bij Sennichimae Hatsuse</strong><span class="sub">2e verdieping</span></div></li></ol>
+    <address class="addr">Sennichimae Hatsuse (千日前 はつせ), 11-25 Namba Sennichimae, Chuo-ku, Osaka</address>
+    <div class="links">
+      <a class="main" href="https://www.google.com/maps/search/?api=1&amp;query=Sennichimae+Hatsuse+(%E5%8D%83%E6%97%A5%E5%89%8D+%E3%81%AF%E3%81%A4%E3%81%9B)%2C+11-25+Namba+Sennichimae%2C+Chuo-ku%2C+Osaka%2C+2e+verdieping+Japan" rel="noopener">Kaart</a>
+      <a href="https://www.hatsuse.net/p-access" rel="noopener">Restaurantwebsite</a>
+    </div>
   </div>
   <div class="open">
     <h3>Nog te bevestigen</h3>
-    <ul><li>Overwogen: grote koffers via het hotel naar het familieadres in Haiki sturen</li><li>Leverdatum en ontvangst door de familie</li></ul>
+    <ul><li>Reservering en uur bij Hatsuse, voor zeven personen</li><li>Grote koffers via het hotel naar het familieadres in Haiki sturen: afhaal- en leverdatum eerst bevestigen</li></ul>
   </div>
 </section>
 
 <!-- DAG 8 · 3 APR -->
 <section class="panel loc-kawatana" id="d8" data-wd="Za" data-d="3" data-m="apr" data-date="2027-04-03" data-loc="kawatana" data-tab="Za 3 apr">
   <div class="ph">
-    <div class="kick">Dag 8 · Osaka → Himeji → Sasebo → Kawatana</div>
-    <h2>Lange verplaatsing naar Kyushu</h2>
-    <p>De langste treinverplaatsing van de reis.</p>
-    <div class="stay"><span>Slapen</span><div>Seaside Villa N+, Kawatana (1e nacht), voorlopig gereserveerd</div></div>
+    <div class="kick">Dag 8 · Osaka → Himeji → Kyushu</div>
+    <h2>Lange reis naar Kyushu</h2>
+    <p>Een van de zwaardere verplaatsingsdagen.</p>
+    <div class="stay"><span class="lbl">Slapen</span>Seaside Villa N+, Kawatana (1e nacht, definitief gereserveerd)<span class="meta">Check-in 15:00–23:00 · check-out 7 apr uiterlijk 10:00</span></div>
   </div>
   <div class="card">
-    <h3>Osaka-Namba → Himeji</h3>
-    <ol class="chain"><li>Namba</li><li>Metro naar Shin-Osaka</li><li>Shinkansen naar Himeji<div class="sub">Reistijd hangt af van de gekozen verbinding</div></li></ol>
-    <div class="facts">
-      <span class="fact"><b>Fit?</b> Vroeger weg, grote bagage in Himeji achterlaten, Himeji Castle, lunch, terug naar het station.</span>
-      <span class="fact"><b>Moe?</b> Rustige ochtend in Osaka, kasteel overslaan, later vertrekken.</span>
-    </div>
-  </div>
-  <div class="card">
-    <h3>Himeji → Sasebo · 4 u 15</h3>
     <ol class="tl">
-      <li><time>14:45</time><div><strong>Vertrek uit Himeji</strong><span class="sub">Shinkansen met overstappen. Vooraf reserveren. Kies op het station een ekiben voor onderweg.</span></div></li>
-      <li><time>19:00</time><div><strong>Aankomst in Sasebo</strong><span class="sub">Samen eten, ontbijt en drinken voor morgen kopen, dan met de auto naar Kawatana.</span></div></li>
+      <li><time>10:00</time><div><strong>Uiterlijk uitchecken in Osaka</strong></div></li>
+      <li><span class="when soft">Ochtend</span><div><strong>Namba → Shin-Osaka → Himeji</strong><span class="sub">Metro naar Shin-Osaka, dan de vooraf te boeken Shinkansen naar Himeji. In Himeji eventueel bagage achterlaten en Himeji Castle bezoeken.</span></div></li>
+      <li><time>14:00</time><div><strong>Uiterlijk terug bij Himeji Station</strong><span class="sub">Ekiben kopen voor onderweg.</span></div></li>
     </ol>
   </div>
-  <div class="open">
-    <h3>Nog te bevestigen</h3>
-    <ul>
-      <li>Himeji Castle: beslissen uiterlijk de dag voordien (2 apr), zodat Shin-Osaka → Himeji gereserveerd kan worden</li>
-      <li>Seaside Villa N+: twee naast elkaar gelegen villa's met parkeerplaats en onsen in de buurt. Uitgangspunt: alle zeven reizigers vier nachten, kosten per persoon gelijk. Definitieve keuze nog niet bevestigd.</li>
-    </ul>
+  <div class="card">
+    <h3>Himeji → Hakata <span class="st ok">Gekocht</span></h3>
+    <ol class="tl">
+      <li><time>14:46</time><div><strong>Himeji, Nozomi 69</strong><span class="sub">N700S, 16 rijtuigen</span></div></li>
+      <li><time>15:05</time><div><strong>Aankomst Okayama</strong></div></li>
+      <li><time>15:11</time><div><strong>Okayama, Sakura 759</strong><span class="sub">N700, 8 rijtuigen. Overstap 6 min: sta vooraf klaar om uit te stappen. Controleer perron en rijtuigen zodra de zitplaatsen bekend zijn.</span></div></li>
+      <li><time>16:59</time><div><strong>Aankomst Hakata</strong></div></li>
+    </ol>
+    <h3>Hakata → Haiki <span class="st todo">Nog te reserveren</span></h3>
+    <ol class="tl">
+      <li><time>±17:30</time><div><strong>Limited Express Midori</strong><span class="sub">Exacte vertrek- en aankomsttijd nog te bevestigen.</span></div></li>
+      <li><span class="when soft">Daarna</span><div><strong>Samen eten, ontbijt en drank kopen</strong><span class="sub">Voor de volgende ochtend. Dan met de auto naar de villa.</span></div></li>
+    </ol>
   </div>
-  <div class="note">Rit naar het familiehuis in Haiki: volgens onze inschatting 25–30 min.</div>
+  <div class="card">
+    <h3>Seaside Villa N+</h3>
+    <address class="addr">54-3-2 Ogushigo, Kawatana, Nagasaki</address>
+    <div class="links">
+      <a class="main" href="https://www.google.com/maps/search/?api=1&amp;query=Seaside+Villa+N%2B+Kawatana+Nagasaki+Japan" rel="noopener">Kaart villa</a>
+      <a href="https://travel.rakuten.co.jp/HOTEL/193486/193486.html" rel="noopener">Accommodatie</a>
+      <a href="https://www.google.com/maps/search/?api=1&amp;query=Shin-Osaka+Station+Japan" rel="noopener">Shin-Osaka</a>
+      <a href="https://www.google.com/maps/search/?api=1&amp;query=Himeji+Station+Japan" rel="noopener">Himeji Station</a>
+      <a href="https://www.google.com/maps/search/?api=1&amp;query=Himeji+Castle+Japan" rel="noopener">Himeji Castle</a>
+      <a href="https://www.google.com/maps/search/?api=1&amp;query=Hakata+Station+Japan" rel="noopener">Hakata</a>
+      <a href="https://www.google.com/maps/search/?api=1&amp;query=Haiki+Station+Japan" rel="noopener">Haiki</a>
+    </div>
+  </div>
+  <div class="open">
+    <h3>Nog te reserveren</h3>
+    <ul><li>Shinkansen Shin-Osaka → Himeji</li><li>Midori Hakata → Haiki: reguliere verkoop 3 maart om 10:00 Japanse tijd (02:00 in België)</li></ul>
+  </div>
 </section>
 
 <!-- DAG 9 · 4 APR -->
@@ -393,15 +476,17 @@ main{max-width:640px;margin:0 auto;padding:14px 16px 8px}
   <div class="ph">
     <div class="kick">Dag 9 · Kawatana → Hasami → Kawatana</div>
     <h2>Lokaal Japan en keramiek</h2>
-    <div class="stay"><span>Slapen</span><div>Seaside Villa N+, Kawatana (2e nacht)</div></div>
+    <div class="stay"><span class="lbl">Slapen</span>Seaside Villa N+ (2e nacht Kawatana)</div>
   </div>
   <div class="card">
     <ol class="tl">
-      <li><span class="when soft">Ochtend</span><div><strong>Rustig beginnen, met de auto naar Hasami</strong><span class="sub">Hasami-keramiek, pottenbakkerijen, winkelen, kersenbloesems, lokaal eten.</span></div></li>
-      <li><span class="when soft">Festival</span><div><strong>Sakura Toh-sai</strong><span class="sub">Bezoeken als het tijdens ons verblijf plaatsvindt. De datum in 2027 is nog niet bevestigd.</span></div></li>
+      <li><span class="when soft">Ochtend</span><div><strong>Rustig beginnen, met de auto naar Hasami</strong><span class="sub">Hasami-keramiek, pottenbakkerijen, winkelen, kersenbloesems en lokaal eten.</span></div></li>
+      <li><span class="when soft">Festival</span><div><strong>Sakura Toh-sai</strong><span class="sub">Bezoeken als het op deze dag plaatsvindt. De datum van 2027 is nog niet bevestigd.</span></div></li>
       <li><span class="when">Avond</span><div><strong>Sushi bij de ouders thuis</strong><span class="sub">Daarna terug naar de accommodatie in Kawatana.</span></div></li>
     </ol>
+    <div class="links"><a href="https://www.google.com/maps/search/?api=1&amp;query=Hasami+Nagasaki+Japan" rel="noopener">Hasami</a></div>
   </div>
+  <div class="open"><h3>Nog te bevestigen</h3><ul><li>Datum Sakura Toh-sai 2027</li></ul></div>
 </section>
 
 <!-- DAG 10 · 5 APR -->
@@ -409,8 +494,8 @@ main{max-width:640px;margin:0 auto;padding:14px 16px 8px}
   <div class="ph">
     <div class="kick">Dag 10 · Kawatana / Haiki</div>
     <h2>Familie</h2>
-    <p>Deze dag brengen we door met de ouders. Geen sightseeing gepland en geen lange verplaatsingen.</p>
-    <div class="stay"><span>Slapen</span><div>Seaside Villa N+, Kawatana (3e nacht)</div></div>
+    <p>Deze dag brengen we door met de ouders en familie in Haiki. Geen sightseeing gepland.</p>
+    <div class="stay"><span class="lbl">Slapen</span>Seaside Villa N+ (3e nacht Kawatana)</div>
   </div>
 </section>
 
@@ -418,17 +503,31 @@ main{max-width:640px;margin:0 auto;padding:14px 16px 8px}
 <section class="panel loc-kawatana" id="d11" data-wd="Di" data-d="6" data-m="apr" data-date="2027-04-06" data-loc="kawatana" data-tab="Di 6 apr">
   <div class="ph">
     <div class="kick">Dag 11 · Kawatana</div>
-    <h2>Rust en het dagelijkse Japan</h2>
-    <p>Volledig vrije dag. We hoeven niets te doen en plannen bewust niets vast.</p>
-    <div class="stay"><span>Slapen</span><div>Seaside Villa N+, Kawatana (4e nacht)</div></div>
+    <h2>Volledig vrije dag</h2>
+    <p>We hoeven niets te doen. Niets ligt vast.</p>
+    <div class="stay"><span class="lbl">Slapen</span>Seaside Villa N+ (4e nacht Kawatana)</div>
   </div>
   <div class="card">
-    <h3>Als je zin en energie hebt</h3>
+    <h3>Als er zin en energie is</h3>
     <div class="facts" style="padding-top:8px">
-      <span class="fact">Met de auto naar Sasebo of Kujukushima</span>
-      <span class="fact">Nagasaki, afhankelijk van de omstandigheden</span>
-      <span class="fact">Bij de villa blijven</span>
-      <span class="fact">Naar de nabijgelegen onsen</span>
+      <span class="fact">Sasebo</span><span class="fact">Kujukushima</span><span class="fact">Nagasaki, afhankelijk van de omstandigheden</span><span class="fact">Bij de villa blijven</span><span class="fact">Naar de nabijgelegen onsen</span>
+    </div>
+    <div class="links">
+      <a href="https://www.google.com/maps/search/?api=1&amp;query=Kujukushima+Sasebo+Japan" rel="noopener">Kujukushima</a>
+      <a href="https://www.google.com/maps/search/?api=1&amp;query=Nagasaki+Station+Japan" rel="noopener">Nagasaki Station</a>
+    </div>
+  </div>
+  <div class="card">
+    <h3>Ons verblijf in Kawatana</h3>
+    <ul class="plist">
+      <li>Twee naast elkaar gelegen villa's voor zeven personen, met parkeerplaats en een onsen in de buurt. Definitief gereserveerd.</li>
+      <li>Het familiehuis in Haiki ligt volgens onze inschatting op 25–30 minuten rijden.</li>
+      <li>Inchecken 3 april vanaf 15:00 (uiterlijk 23:00). Uitchecken 7 april uiterlijk 10:00.</li>
+    </ul>
+    <address class="addr">Seaside Villa N+, 54-3-2 Ogushigo, Kawatana, Nagasaki</address>
+    <div class="links">
+      <a class="main" href="https://www.google.com/maps/search/?api=1&amp;query=Seaside+Villa+N%2B+Kawatana+Nagasaki+Japan" rel="noopener">Kaart villa</a>
+      <a href="https://travel.rakuten.co.jp/HOTEL/193486/193486.html" rel="noopener">Accommodatie-informatie</a>
     </div>
   </div>
 </section>
@@ -436,20 +535,28 @@ main{max-width:640px;margin:0 auto;padding:14px 16px 8px}
 <!-- DAG 12 · 7 APR -->
 <section class="panel loc-tokyo" id="d12" data-wd="Wo" data-d="7" data-m="apr" data-date="2027-04-07" data-loc="tokyo" data-tab="Wo 7 apr">
   <div class="ph">
-    <div class="kick">Dag 12 · Kawatana → Nagasaki Airport → Tokyo</div>
+    <div class="kick">Dag 12 · Kawatana → Tokyo</div>
     <h2>Van lokaal Japan terug naar de grote stad</h2>
-    <div class="stay"><span>Slapen</span><div>Tokyo: CLASS Shinagawa of Art House HINODE (1e nacht), keuze niet bevestigd</div></div>
+    <div class="stay"><span class="lbl">Slapen</span>Smile Hotel Tokyo Nihombashi (1e nacht Tokyo)<span class="meta">Check-in vanaf 15:00 · check-out 9 apr uiterlijk 11:00</span></div>
   </div>
   <div class="card">
     <ol class="tl">
-      <li><span class="when soft">Ochtend</span><div><strong>Met de auto rechtstreeks naar Nagasaki Airport</strong><span class="sub">Geen bezoek aan Nagasaki-stad en geen huurauto inleveren.</span></div></li>
-      <li><time>13:45</time><div><strong>Vertrek Nagasaki Airport</strong><span class="sub">Vliegtijd 1 u 40. De tickets zijn gekocht.</span></div></li>
-      <li><time>15:25</time><div><strong>Aankomst Haneda</strong><span class="sub">Daarna naar de accommodatie. De rest van de dag is vrij.</span></div></li>
+      <li><time>10:00</time><div><strong>Vertrek bij de villa</strong><span class="sub">De broer van de reisleider brengt ons naar Nagasaki Airport.</span></div></li>
+      <li><time>13:45</time><div><strong>Vlucht Nagasaki Airport → Haneda</strong><span class="sub">Tickets gekocht. Vliegtijd 1 u 40.</span></div></li>
+      <li><time>15:25</time><div><strong>Aankomst Haneda</strong><span class="sub">De rest van de dag is vrij.</span></div></li>
     </ol>
-  </div>
-  <div class="open">
-    <h3>Nog te bevestigen</h3>
-    <ul><li>Duur van de rit Kawatana → Nagasaki Airport</li><li>Definitieve accommodatie in Tokyo (de laatste twee nachten zijn geboekt)</li></ul>
+    <h3>Haneda → hotel</h3>
+    <ol class="chain">
+      <li>Keikyu/Toei Asakusa-lijn naar Nihombashi</li>
+      <li>Overstappen op de Tozai-lijn naar Kayabacho<span class="sub">Uitgang 1 of 5, circa 1 minuut wandelen</span></li>
+    </ol>
+    <div class="facts"><span class="fact">Volgens het hotel <b>±35 min</b> met de trein</span><span class="fact">Met bagage ruimer rekenen</span></div>
+    <address class="addr">Smile Hotel Tokyo Nihombashi, 2-13-5 Nihonbashi Kayabacho, Chuo-ku, Tokyo</address>
+    <div class="links">
+      <a class="main" href="https://www.google.com/maps/search/?api=1&amp;query=Smile+Hotel+Tokyo+Nihombashi%2C+2-13-5+Nihonbashi+Kayabacho%2C+Chuo-ku%2C+Tokyo+Japan" rel="noopener">Kaart hotel</a>
+      <a href="https://smile-hotels.com/hotels/tokyonihombashi/" rel="noopener">Hotelwebsite</a>
+      <a href="https://www.google.com/maps/search/?api=1&amp;query=Kayabacho+Station+Tokyo+Japan" rel="noopener">Kayabacho Station</a>
+    </div>
   </div>
 </section>
 
@@ -458,21 +565,23 @@ main{max-width:640px;margin:0 auto;padding:14px 16px 8px}
   <div class="ph">
     <div class="kick">Dag 13 · Tokyo</div>
     <h2>Modern Tokyo en sumo</h2>
-    <p>De belangrijkste sightseeingdag in Tokyo.</p>
-    <div class="stay"><span>Slapen</span><div>Tokyo (2e nacht)</div></div>
+    <p>Onze belangrijkste dag in Tokyo.</p>
+    <div class="stay"><span class="lbl">Slapen</span>Smile Hotel Tokyo Nihombashi (2e nacht Tokyo)</div>
   </div>
   <div class="card">
-    <h3>Sumoshow</h3>
-    <ol class="tl">
-      <li><span class="when soft">Idee</span><div><strong>Show met voormalige echte profs</strong><span class="sub">Interessanter dan alleen een ochtendtraining: uitleg over regels, technieken, rituelen en sumocultuur. Liefst geen acteurs in sumokostuum.</span></div></li>
-      <li><span class="when soft">Kandidaat</span><div><strong>SUMOLAND TOKYO SIGNATURE</strong><span class="sub">Nog niet geboekt.</span></div></li>
-    </ol>
+    <h3>Sumoshow, kandidaat</h3>
+    <ul class="plist">
+      <li>Show met voormalige professionele sumoworstelaars, met uitleg over regels, technieken en cultuur.</li>
+      <li>SUMOLAND TOKYO SIGNATURE in Ryogoku. De show en chanko-nabe (hotpot) kunnen gecombineerd worden.</li>
+    </ul>
+    <address class="addr">Takashima Ryogoku Mansion 1F, 4-32-19 Ryogoku, Sumida-ku, Tokyo</address>
+    <div class="links">
+      <a class="main" href="https://www.google.com/maps/search/?api=1&amp;query=SUMOLAND+TOKYO+SIGNATURE%2C+Takashima+Ryogoku+Mansion+1F%2C+4-32-19+Ryogoku%2C+Sumida-ku%2C+Tokyo+Japan" rel="noopener">Kaart</a>
+      <a href="https://sumoland.jp/sumoland-tokyo-signature/" rel="noopener">Showwebsite</a>
+    </div>
   </div>
-  <div class="card">
-    <h3>Mogelijke combinatie</h3>
-    <ol class="chain"><li>Meiji Jingu</li><li>Harajuku</li><li>Omotesando</li><li>Shibuya<div class="sub">Mode, anime en manga, winkelen, jongerencultuur</div></li></ol>
-  </div>
-  <div class="note">De rest van de dag bepalen we later, volgens waar iedereen zin in heeft.</div>
+  <div class="note">De rest van Tokyo bepalen we later volgens waar iedereen zin in heeft.</div>
+  <div class="open"><h3>Nog te bevestigen</h3><ul><li>Uur, prijs en zeven plaatsen voor deze datum</li></ul></div>
 </section>
 
 <!-- DAG 14 · 9 APR -->
@@ -484,19 +593,102 @@ main{max-width:640px;margin:0 auto;padding:14px 16px 8px}
   </div>
   <div class="card">
     <ol class="tl">
-      <li><span class="when soft">Ochtend</span><div><strong>Laatste activiteit, of rustig genieten van Tokyo</strong><span class="sub">Na het uitchecken de bagage achterlaten bij de accommodatie.</span></div></li>
-      <li><span class="when soft">Middag</span><div><strong>Bagage ophalen</strong><span class="sub">Daarna ruim op tijd naar Haneda.</span></div></li>
-      <li><time>19:15</time><div><strong>Vlucht vanaf Haneda</strong></div></li>
+      <li><time>11:00</time><div><strong>Uiterlijk uitchecken</strong><span class="sub">Het hotel bewaart bagage gratis op de dag van uitchecken. Spreek het ophaaluur en de bewaring van alle grote koffers vooraf af.</span></div></li>
+      <li><span class="when soft">Ochtend en middag</span><div><strong>Vrij en licht houden</strong><span class="sub">De reisleider blijft zelf nog een nacht in het hotel, zodat er indien nodig één kamer beschikbaar blijft.</span></div></li>
+      <li><span class="when soft">Daarna</span><div><strong>Bagage ophalen en naar Haneda</strong><span class="sub">Ruim op tijd vertrekken.</span></div></li>
+      <li><time>19:15</time><div><strong>Vlucht Haneda → België</strong></div></li>
     </ol>
   </div>
+  <div class="open"><h3>Nog te bevestigen</h3><ul><li>Ophaaluur en bewaring van de grote koffers bij het hotel</li></ul></div>
+</section>
+
+<!-- PRAKTISCH -->
+<section class="panel" id="pr" data-tab="Praktisch" data-kind="pr">
+  <div class="ph">
+    <div class="kick">Praktisch</div>
+    <h2>Accommodaties, treinen en bagage</h2>
+    <p>De uren zijn de normale tijden van de accommodaties, niet onze geplande aankomsturen. Bij afwijkende boekingsvoorwaarden geldt de reserveringsbevestiging.</p>
+  </div>
+  <div class="card">
+    <h3>Accommodaties</h3>
+    <div class="tblwrap"><table class="tbl">
+      <thead><tr><th>Verblijf</th><th>Waar</th><th>In</th><th>Uit</th></tr></thead>
+      <tbody>
+        <tr><td class="num">27–28 mrt</td><td>CLASS Shinagawa</td><td>15:00</td><td>10:00</td></tr>
+        <tr><td class="num">28–29 mrt</td><td>Vakantiehuis Hakone-Yumoto</td><td>15:00</td><td>10:00</td></tr>
+        <tr><td class="num">29–30 mrt</td><td>Tonosawa Ichinoyu Honkan</td><td>15:00</td><td>10:00</td></tr>
+        <tr><td class="num">30 mrt–1 apr</td><td>Machiya Kiyomizu-Gojo</td><td>16:00</td><td>11:00</td></tr>
+        <tr><td class="num">1–3 apr</td><td>APA Osaka Namba Ekimae Tower</td><td>15:00</td><td>10:00</td></tr>
+        <tr><td class="num">3–7 apr</td><td>Seaside Villa N+ (2 villa's)</td><td>15:00–23:00</td><td>10:00</td></tr>
+        <tr><td class="num">7–9 apr</td><td>Smile Hotel Tokyo Nihombashi</td><td>15:00</td><td>11:00</td></tr>
+      </tbody>
+    </table></div>
+    <div class="links" style="padding-top:10px">
+      <a href="https://www.booking.com/hotel/jp/class-shinagawa.en-gb.html" rel="noopener">CLASS Shinagawa</a>
+      <a href="https://www.ichinoyu.co.jp/utility/" rel="noopener">Ichinoyu voorwaarden</a>
+      <a href="https://www.apahotel.com/resort/osaka-namba-ekimae-tower/guestroom/" rel="noopener">APA Osaka</a>
+      <a href="https://travel.rakuten.co.jp/HOTEL/193486/193486.html" rel="noopener">Seaside Villa N+</a>
+      <a href="https://smile-hotels.com/hotels/tokyonihombashi/" rel="noopener">Smile Hotel</a>
+    </div>
+  </div>
+  <div class="card">
+    <h3>Bagage en aankomst</h3>
+    <ul class="plist">
+      <li><b>CLASS Shinagawa:</b> bagage kan na check-out tot vertrek blijven. Geef de verwachte aankomsttijd vooraf door.</li>
+      <li><b>Vakantiehuis Hakone en machiya Kyoto:</b> houd de toegangsinstructies en adressen bij de hand. In Kyoto kan bagage vóór check-in vanaf 12:00 blijven, na check-out niet.</li>
+      <li><b>APA Osaka:</b> vraag de receptie naar ontvangst of verzending van koffers als we de koerier gebruiken.</li>
+      <li><b>Seaside Villa N+:</b> twee villa's naast elkaar. Houd de toegangsinstructies bij de hand.</li>
+      <li><b>Smile Hotel:</b> gratis bagagebewaring op de dag van check-in en check-out. Bevestig het ophaaluur voor alle grote koffers.</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h3>Treinverplaatsingen</h3>
+    <div class="tblwrap"><table class="tbl">
+      <thead><tr><th>Dag</th><th>Traject</th><th>Status</th></tr></thead>
+      <tbody>
+        <tr><td class="num">28 mrt</td><td>Shinagawa → Odawara</td><td><span class="st todo">Flexibel, niet gekocht</span></td></tr>
+        <tr><td class="num">30 mrt</td><td>Odawara 12:07 → Kyoto 14:12, Hikari 641</td><td><span class="st ok">Gekocht</span></td></tr>
+        <tr><td class="num">1 apr</td><td>Kyoto → Kintetsu Nara → Osaka-Namba</td><td>Op de dag zelf</td></tr>
+        <tr><td class="num">3 apr</td><td>Shin-Osaka → Himeji</td><td><span class="st todo">Nog te reserveren</span></td></tr>
+        <tr><td class="num">3 apr</td><td>Himeji 14:46 → Okayama 15:05 → 15:11 → Hakata 16:59, Nozomi 69 + Sakura 759</td><td><span class="st ok">Gekocht</span></td></tr>
+        <tr><td class="num">3 apr</td><td>Hakata ±17:30 → Haiki, Midori</td><td><span class="st todo">Nog te reserveren</span></td></tr>
+      </tbody>
+    </table></div>
+  </div>
+  <div class="card">
+    <h3>Zitplaatsen en instappen met Suica</h3>
+    <ul class="plist">
+      <li>Voor de twee gekochte Shinkansen-trajecten worden de zitplaatsen één maand vóór de reis toegewezen. Kijk op <b>1 maart</b> voor 30 maart en op <b>3 maart</b> voor 3 april.</li>
+      <li>Volgens Smart EX worden de plaatsen vanaf 8:00 Japanse tijd verwerkt. Na de verwerking (reguliere bediening vanaf 10:00) kunnen we de zitplaatsen controleren en waar mogelijk wijzigen.</li>
+      <li>Voor de Midori: reguliere verkoop op 3 maart om 10:00 in Japan (02:00 in België).</li>
+      <li>Iedereen krijgt een eigen vervoerskaart, bijvoorbeeld een fysieke Suica. De persoon die de Shinkansen heeft geboekt, koppelt vóór het instappen elke kaart aan de juiste reiziger en beide gekochte reservaties. Dan scant iedereen de eigen kaart aan de poort. De Shinkansenprijs is al betaald.</li>
+      <li>Alternatieven: een individueel QR-ticket of papieren ticket.</li>
+      <li><b>Grote koffers vooraf meten.</b> Voor de Tokaido- en Sanyo-Shinkansen is bij een totale maat (lengte + breedte + hoogte) van meer dan 160 cm tot 250 cm een passende zitplaats met bagageruimte nodig.</li>
+    </ul>
+    <div class="links">
+      <a href="https://smart-ex.jp/reservation/useful/pre_time/" rel="noopener">Smart EX: vroege reservatie</a>
+      <a href="https://www.jrkyushu.co.jp/railway/netyoyaku/" rel="noopener">JR Kyushu: reservaties</a>
+      <a href="https://www.smart-ex.jp/en/entraining/iccard/" rel="noopener">Instappen met IC-kaart</a>
+      <a href="https://smart-ex.jp/en/entraining/oversized-baggage/" rel="noopener">Grote bagage</a>
+    </div>
+  </div>
   <div class="open">
-    <h3>Nog te bevestigen</h3>
-    <ul><li>Bagage achterlaten bij de definitieve accommodatie</li></ul>
+    <h3>Wat ligt nog niet vast?</h3>
+    <ul>
+      <li>31 maart Shinkiro, 2 april Hatsuse: reserveren voor zeven personen, tijd nog te bevestigen</li>
+      <li>4 april Sakura Toh-sai: alleen als het festival tijdens ons verblijf plaatsvindt</li>
+      <li>8 april SUMOLAND TOKYO SIGNATURE, eventueel met chanko: reservering voor zeven en aanvangsuur</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h3>Japanse eetervaringen onderweg</h3>
+    <p style="margin:6px 0 8px">Naast de ryokanmaaltijden, obanzai, okonomiyaki, sushi bij de familie, ekiben en eventueel chanko kunnen we wanneer het uitkomt andere Japanse eetgewoonten proberen. Geen vaste afspraken.</p>
+    <div class="facts"><span class="fact">Izakaya</span><span class="fact">Yakitori</span><span class="fact">Depachika</span><span class="fact">Kraampjes</span><span class="fact">Ramen</span><span class="fact">Udon/soba</span><span class="fact">Yakiniku</span><span class="fact">Onigiri, bento en snacks uit de convenience store</span><span class="fact">Wagashi</span></div>
   </div>
 </section>
 
 </main>
-<p class="foot">Gebaseerd op het reisdocument van 13 december 2026. Nog niet bevestigde opties staan als zodanig vermeld.</p>
+<p class="foot">Reisgegevens bijgewerkt op 27 december 2026. Alle tijden zijn lokale Japanse tijden. Exacte vertrektijden van nog niet geboekte verbindingen en niet bevestigde evenementen volgen later.</p>
 
 <script>
 (function(){
@@ -505,9 +697,9 @@ main{max-width:640px;margin:0 auto;padding:14px 16px 8px}
   var btns={};
   panels.forEach(function(p,i){
     var b=document.createElement('button');
-    b.type='button'; b.role='tab'; b.id='t-'+p.id; b.setAttribute('aria-controls',p.id);
-    if(p.dataset.kind==='ov'){
-      b.className='tab ov'; b.innerHTML='<b>Overzicht</b>';
+    b.type='button'; b.setAttribute('role','tab'); b.id='t-'+p.id; b.setAttribute('aria-controls',p.id);
+    if(p.dataset.kind){
+      b.className='tab wide'; b.innerHTML='<b>'+p.dataset.tab+'</b>';
     }else{
       b.className='tab loc-'+p.dataset.loc;
       b.innerHTML='<small>'+p.dataset.wd+'</small><b>'+p.dataset.d+'</b>';
@@ -516,15 +708,15 @@ main{max-width:640px;margin:0 auto;padding:14px 16px 8px}
     b.addEventListener('click',function(){location.hash=p.id});
     tabs.appendChild(b); btns[p.id]=b;
     p.setAttribute('role','tabpanel'); p.setAttribute('aria-labelledby',b.id);
-    if(p.dataset.kind!=='ov'){
+    if(!p.dataset.kind){
       var prev=panels[i-1], next=panels[i+1];
       var nav=document.createElement('div'); nav.className='pager';
       var pb=document.createElement('button'); pb.className='prev'; pb.type='button';
-      pb.innerHTML=prev&&prev.dataset.kind!=='ov'?'← Vorige<small>'+prev.dataset.tab+'</small>':'← Overzicht<small>Alle dagen</small>';
-      pb.addEventListener('click',function(){location.hash=prev?prev.id:'ov'});
+      pb.innerHTML='← Vorige<small>'+prev.dataset.tab+'</small>';
+      pb.addEventListener('click',function(){location.hash=prev.id});
       var nb=document.createElement('button'); nb.className='next'; nb.type='button';
-      if(next){nb.innerHTML='Volgende →<small>'+next.dataset.tab+'</small>';nb.addEventListener('click',function(){location.hash=next.id})}
-      else{nb.innerHTML='Einde<small>Fijne reis</small>';nb.disabled=true}
+      nb.innerHTML='Volgende →<small>'+next.dataset.tab+'</small>';
+      nb.addEventListener('click',function(){location.hash=next.id});
       nav.appendChild(pb); nav.appendChild(nb); p.appendChild(nav);
     }
   });
@@ -540,8 +732,7 @@ main{max-width:640px;margin:0 auto;padding:14px 16px 8px}
       btns[p.id].setAttribute('aria-selected',on?'true':'false');
       btns[p.id].tabIndex=on?0:-1;
     });
-    var b=btns[id];
-    try{b.scrollIntoView({inline:'center',block:'nearest'})}catch(e){}
+    try{btns[id].scrollIntoView({inline:'center',block:'nearest'})}catch(e){}
     window.scrollTo(0,0);
   }
   window.addEventListener('hashchange',function(){show(location.hash.slice(1))});
